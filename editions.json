@@ -1,5 +1,13 @@
 [
  {
+  "issue": 5,
+  "file": "editions/005.jpg",
+  "date": "Wednesday, June 7, 1944",
+  "edition": "Afternoon Edition",
+  "headline": "Both Sides Dig In",
+  "printed": "2026-12-17T14:00"
+ },
+ {
   "issue": 4,
   "file": "editions/004.jpg",
   "date": "Thursday, June 8, 1944",
