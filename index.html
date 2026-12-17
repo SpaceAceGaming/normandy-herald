@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Normandy Herald</title>
+<meta name="description" content="Front line news from WWII: The Invasion of the Ace's, a DCS World campaign by Space Ace Gaming.">
+<link rel="icon" href="avatar.png">
+<style>
+  :root { --ink:#16140f; --paper:#e8e2d4; --rule:#16140f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:Georgia,"Times New Roman",serif; }
+  .wrap { max-width:980px; margin:0 auto; padding:18px 16px 40px; }
+  .mast { background:var(--ink); color:var(--paper); text-align:center; padding:14px 10px 12px; }
+  .mast h1 { margin:0; font:900 clamp(30px,7vw,64px)/1 "Arial Black",Impact,sans-serif; letter-spacing:.02em; }
+  .mast p { margin:6px 0 0; font-style:italic; font-size:clamp(13px,2.4vw,18px); }
+  .bar { display:flex; justify-content:space-between; gap:8px; border-top:3px solid var(--rule); border-bottom:3px solid var(--rule);
+         margin:10px 0 18px; padding:6px 2px; font-size:13px; letter-spacing:.06em; text-transform:uppercase; font-weight:bold; }
+  .grid { display:grid; grid-template-columns: 1fr; gap:22px; }
+  @media (min-width: 820px) { .grid { grid-template-columns: 1.55fr 1fr; } }
+  .paper img { width:100%; height:auto; display:block; box-shadow:0 2px 14px rgba(0,0,0,.35); }
+  h2 { font:900 22px/1.1 Impact,"Arial Narrow",sans-serif; letter-spacing:.04em; text-transform:uppercase; text-align:center;
+       border-top:5px solid var(--rule); border-bottom:1px solid var(--rule); padding:8px 0 6px; margin:0 0 10px; }
+  table { width:100%; border-collapse:collapse; font-size:16px; }
+  td { padding:6px 4px; border-bottom:1px solid #9a907c; }
+  td.n { font:900 20px Impact,sans-serif; width:34px; }
+  td.p { text-align:right; font-weight:bold; }
+  .back { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:12px; }
+  .back a { color:var(--ink); text-decoration:none; font-size:13px; line-height:1.25; }
+  .back img { width:100%; display:block; border:1px solid #9a907c; margin-bottom:4px; }
+  .shorts a { color:var(--ink); }
+  footer { margin-top:28px; border-top:3px solid var(--rule); padding-top:8px; font-size:13px; text-align:center; }
+  .muted { color:#5a5246; font-style:italic; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="mast"><h1>THE NORMANDY HERALD</h1><p>WWII: The Invasion of the Ace&rsquo;s &mdash; Front Line Dispatch</p></div>
+  <div class="bar"><span id="when">Latest edition</span><span>A Space Ace Gaming Publication</span></div>
+  <div class="grid">
+    <div class="paper"><a id="latestlink" href="latest.jpg"><img id="latest" src="latest.jpg" alt="The latest edition of The Normandy Herald"></a></div>
+    <div>
+      <h2>Honour Roll</h2>
+      <table id="board"><tr><td class="muted">Loading&hellip;</td></tr></table>
+      <h2 style="margin-top:22px">Newsreels</h2>
+      <div class="shorts" id="shorts"><span class="muted">The daily newsreel appears here.</span></div>
+    </div>
+  </div>
+  <h2 style="margin-top:28px">Earlier Editions</h2>
+  <div class="back" id="back"></div>
+  <footer>Fly with us: <b>WWII: The Invasion of the Ace&rsquo;s</b> on DCS World, Normandy 2.0. Join us on Discord.</footer>
+</div>
+<script>
+  const bust = '?t=' + Date.now();
+  document.getElementById('latest').src = 'latest.jpg' + bust;
+  fetch('leaderboard.json' + bust).then(r => r.json()).then(rows => {
+    const t = document.getElementById('board'); t.innerHTML = '';
+    if (!rows.length) { t.innerHTML = '<tr><td class="muted">No scores yet. Be the first.</td></tr>'; return; }
+    rows.forEach((r, i) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = '<td class="n"></td><td class="name"></td><td class="p"></td>';
+      tr.children[0].textContent = i + 1; tr.children[1].textContent = r.pilot; tr.children[2].textContent = r.points;
+      t.appendChild(tr);
+    });
+  }).catch(() => {});
+  fetch('editions.json' + bust).then(r => r.json()).then(list => {
+    if (list.length) document.getElementById('when').textContent = 'No. ' + list[0].issue + ' · ' + list[0].edition + ' · ' + list[0].date;
+    const box = document.getElementById('back');
+    list.slice(1, 25).forEach(e => {
+      const a = document.createElement('a'); a.href = e.file;
+      a.innerHTML = '<img loading="lazy" alt=""><b></b><br><span></span>';
+      a.querySelector('img').src = e.file; a.querySelector('b').textContent = 'No. ' + e.issue + ': ' + e.headline;
+      a.querySelector('span').textContent = e.edition + ', ' + e.date;
+      box.appendChild(a);
+    });
+  }).catch(() => {});
+  fetch('shorts.json' + bust).then(r => r.json()).then(list => {
+    if (!list.length) return;
+    const box = document.getElementById('shorts'); box.innerHTML = '';
+    const v = document.createElement('video'); v.src = list[0].file; v.controls = true; v.playsInline = true; v.style.width = '100%';
+    box.appendChild(v);
+  }).catch(() => {});
+</script>
+</body>
+</html>
