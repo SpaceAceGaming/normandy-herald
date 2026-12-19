@@ -1,1 +1,10 @@
-[]
+[
+ {
+  "issue": 1,
+  "file": "editions/001.jpg",
+  "date": "Friday, June 9, 1944",
+  "edition": "Morning Edition",
+  "headline": "Port-En-Bessin Depot Ablaze!",
+  "printed": "2026-12-19T10:00"
+ }
+]
