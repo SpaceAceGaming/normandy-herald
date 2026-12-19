@@ -42,6 +42,8 @@
     <div>
       <h2>Honour Roll</h2>
       <table id="board"><tr><td class="muted">Loading&hellip;</td></tr></table>
+      <h2 style="margin-top:22px">Hall of Fame</h2>
+      <table id="hall"><tr><td class="muted">Loading&hellip;</td></tr></table>
       <h2 style="margin-top:22px">Newsreels</h2>
       <div class="shorts" id="shorts"><span class="muted">The daily newsreel appears here.</span></div>
     </div>
@@ -63,6 +65,19 @@
       t.appendChild(tr);
     });
   }).catch(() => {});
+  fetch('hall.json' + bust).then(r => r.json()).then(rows => {
+    const t = document.getElementById('hall'); t.innerHTML = '';
+    if (!rows.length) { t.innerHTML = '<tr><td class="muted">No careers yet.</td></tr>'; return; }
+    rows.slice(0, 10).forEach((r, i) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = '<td class="n"></td><td class="name"></td><td class="p"></td>';
+      tr.children[0].textContent = i + 1;
+      tr.children[1].textContent = r.rank + ' ' + r.pilot;
+      tr.children[1].title = r.medals.length ? r.medals.join(', ') : 'No medals yet';
+      tr.children[2].textContent = r.points + (r.medals.length ? ' · ' + r.medals.length + '★' : '');
+      t.appendChild(tr);
+    });
+  }).catch(() => { document.getElementById('hall').innerHTML = '<tr><td class="muted">No careers yet.</td></tr>'; });
   fetch('editions.json' + bust).then(r => r.json()).then(list => {
     if (list.length) document.getElementById('when').textContent = 'No. ' + list[0].issue + ' · ' + list[0].edition + ' · ' + list[0].date;
     const box = document.getElementById('back');
