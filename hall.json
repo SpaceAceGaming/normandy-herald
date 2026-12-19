@@ -1,0 +1,17 @@
+[
+ {
+  "pilot": "Space the Ace",
+  "side": "blue",
+  "rank": "Sergeant",
+  "short": "Sgt",
+  "points": 0,
+  "air": 0,
+  "ground": 0,
+  "sorties": 0,
+  "home": 0,
+  "best_streak": 0,
+  "wars": 1,
+  "wars_won": 0,
+  "medals": []
+ }
+]
