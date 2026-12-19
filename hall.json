@@ -1,1 +1,17 @@
-[]
+[
+ {
+  "pilot": "Space the Ace",
+  "side": "red",
+  "rank": "Unteroffizier",
+  "short": "Uffz.",
+  "points": 21,
+  "air": 0,
+  "ground": 0,
+  "sorties": 0,
+  "home": 0,
+  "best_streak": 0,
+  "wars": 1,
+  "wars_won": 0,
+  "medals": []
+ }
+]
