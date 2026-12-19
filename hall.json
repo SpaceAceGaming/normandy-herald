@@ -1,12 +1,12 @@
 [
  {
   "pilot": "Space the Ace",
-  "side": "red",
-  "rank": "Unteroffizier",
-  "short": "Uffz.",
-  "points": 46,
+  "side": "blue",
+  "rank": "Sergeant",
+  "short": "Sgt",
+  "points": 91,
   "air": 0,
-  "ground": 3,
+  "ground": 7,
   "sorties": 0,
   "home": 0,
   "best_streak": 0,
