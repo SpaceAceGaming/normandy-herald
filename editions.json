@@ -1,5 +1,13 @@
 [
  {
+  "issue": 2,
+  "file": "editions/002.jpg",
+  "date": "Friday, June 9, 1944",
+  "edition": "Afternoon Edition",
+  "headline": "Axis Seize Cricqueville!",
+  "printed": "2026-12-19T14:00"
+ },
+ {
   "issue": 1,
   "file": "editions/001.jpg",
   "date": "Friday, June 9, 1944",
