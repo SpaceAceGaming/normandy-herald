@@ -1,5 +1,13 @@
 [
  {
+  "issue": 3,
+  "file": "editions/003.jpg",
+  "date": "Friday, June 9, 1944",
+  "edition": "Evening Edition",
+  "headline": "Axis Seize Deux Jumeaux!",
+  "printed": "2026-12-19T18:00"
+ },
+ {
   "issue": 2,
   "file": "editions/002.jpg",
   "date": "Friday, June 9, 1944",
