@@ -2,17 +2,19 @@
  {
   "pilot": "Space the Ace",
   "side": "blue",
-  "rank": "Flight Sergeant",
-  "short": "F/Sgt",
-  "points": 284,
+  "rank": "Pilot Officer",
+  "short": "P/O",
+  "points": 352,
   "air": 2,
-  "ground": 15,
+  "ground": 17,
   "sorties": 1,
   "home": 0,
   "best_streak": 0,
   "wars": 1,
   "wars_won": 0,
-  "medals": []
+  "medals": [
+   "Conspicuous Gallantry Medal"
+  ]
  },
  {
   "pilot": "GPatricks",
