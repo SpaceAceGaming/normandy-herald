@@ -1,5 +1,13 @@
 [
  {
+  "issue": 7,
+  "file": "editions/007.jpg",
+  "date": "Saturday, June 10, 1944",
+  "edition": "Morning Edition",
+  "headline": "Supplies Pour In",
+  "printed": "2026-12-20T10:00"
+ },
+ {
   "issue": 6,
   "file": "editions/006.jpg",
   "date": "Saturday, June 10, 1944",
