@@ -21,8 +21,8 @@
   "side": "blue",
   "rank": "Flight Sergeant",
   "short": "F/Sgt",
-  "points": 246,
-  "air": 1,
+  "points": 266,
+  "air": 2,
   "ground": 25,
   "sorties": 3,
   "home": 2,
@@ -33,5 +33,20 @@
    "Conspicuous Gallantry Medal",
    "Air Medal"
   ]
+ },
+ {
+  "pilot": "ChicagoChad_VR",
+  "side": "red",
+  "rank": "Feldwebel",
+  "short": "Fw.",
+  "points": 127,
+  "air": 0,
+  "ground": 13,
+  "sorties": 0,
+  "home": 0,
+  "best_streak": 0,
+  "wars": 1,
+  "wars_won": 0,
+  "medals": []
  }
 ]
