@@ -21,16 +21,17 @@
   "side": "blue",
   "rank": "Flight Sergeant",
   "short": "F/Sgt",
-  "points": 119,
-  "air": 0,
-  "ground": 7,
-  "sorties": 2,
-  "home": 1,
-  "best_streak": 1,
+  "points": 246,
+  "air": 1,
+  "ground": 25,
+  "sorties": 3,
+  "home": 2,
+  "best_streak": 2,
   "wars": 1,
   "wars_won": 0,
   "medals": [
-   "Conspicuous Gallantry Medal"
+   "Conspicuous Gallantry Medal",
+   "Air Medal"
   ]
  }
 ]
