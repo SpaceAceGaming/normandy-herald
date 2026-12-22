@@ -4,16 +4,18 @@
   "side": "blue",
   "rank": "Pilot Officer",
   "short": "P/O",
-  "points": 352,
-  "air": 2,
-  "ground": 17,
+  "points": 504,
+  "air": 3,
+  "ground": 28,
   "sorties": 1,
   "home": 0,
   "best_streak": 0,
   "wars": 1,
   "wars_won": 0,
   "medals": [
-   "Conspicuous Gallantry Medal"
+   "Conspicuous Gallantry Medal",
+   "Air Medal",
+   "Airfield Assault Badge"
   ]
  },
  {
