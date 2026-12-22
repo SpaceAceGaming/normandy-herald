@@ -21,11 +21,11 @@
  {
   "pilot": "GPatricks",
   "side": "blue",
-  "rank": "Flight Sergeant",
-  "short": "F/Sgt",
-  "points": 266,
-  "air": 2,
-  "ground": 25,
+  "rank": "Pilot Officer",
+  "short": "P/O",
+  "points": 395,
+  "air": 3,
+  "ground": 46,
   "sorties": 3,
   "home": 2,
   "best_streak": 2,
@@ -33,7 +33,8 @@
   "wars_won": 0,
   "medals": [
    "Conspicuous Gallantry Medal",
-   "Air Medal"
+   "Air Medal",
+   "Airfield Assault Badge"
   ]
  },
  {
