@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pilot Records - The Invasion of the Ace's</title>
+<meta name="description" content="Pilot statistics from WWII: The Invasion of the Ace's, a DCS World campaign by Space Ace Gaming.">
+<style>
+:root{--ink:#16140f;--soft:#5a5246;--paper:#e8e2d4;--card:#f1ece0;--line:#b3a98f;--c1:#008a6e;--c2:#c26a00;--c3:#7a4fa3;--head:"Arial Black",Impact,"Helvetica Neue",sans-serif;--ui:Arial,"Helvetica Neue",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.4 Georgia,"Times New Roman",serif}
+.wrap{max-width:1080px;margin:0 auto;padding:18px 16px 40px}
+.mast{background:var(--ink);color:var(--paper);text-align:center;padding:14px 10px 12px}
+.mast h1{margin:0;font:900 clamp(28px,6.4vw,58px)/1 var(--head)}
+.mast p{margin:6px 0 0;font-style:italic;font-size:clamp(13px,2.4vw,18px)}
+.tabs{display:flex;flex-wrap:wrap;border-bottom:3px solid var(--ink);margin-top:12px;gap:2px}
+button,select,input{font:15px var(--ui);color:var(--ink)}
+.tabs button{border:0;background:none;padding:12px 16px;font-weight:bold;cursor:pointer;min-height:44px}
+.tabs button:hover{background:#dbd3c0}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--paper)}
+.filters{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;padding:14px 0}
+.filters label{display:grid;gap:4px;font:bold 13px var(--ui);color:var(--soft)}
+select,input{height:44px;padding:0 10px;border:1px solid var(--soft);background:var(--card);border-radius:3px;max-width:100%}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink);vertical-align:middle}
+:focus-visible{outline:3px solid var(--c2);outline-offset:2px}
+.note{color:var(--soft);font-style:italic;margin:6px 0 12px}
+.scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
+tbody tr:last-child td{border-bottom:0}
+th{font:bold 13px var(--ui);padding:0;border-bottom:2px solid var(--ink)}
+th button{border:0;background:none;font:inherit;padding:10px;min-height:44px;width:100%;text-align:inherit;cursor:pointer}
+th.plain{padding:10px}
+th[aria-sort] button{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.l{text-align:left}
+tbody tr:hover{background:#e6dfcd}
+.name{border:0;background:none;padding:6px 0;font:bold 17px Georgia,serif;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.sub{color:var(--soft);font-size:14px}
+.go{background:var(--ink);color:var(--paper);border:0;border-radius:3px;padding:0 18px;min-height:44px;font-weight:bold;cursor:pointer}
+.go[disabled]{background:#8b8373;cursor:default}
+.bar{height:6px;background:var(--ink);border-radius:0 3px 3px 0}
+.grid{display:grid;gap:22px}
+@media(min-width:800px){.two{grid-template-columns:1fr 1fr}}
+h2{font:900 24px/1.15 var(--head);margin:22px 0 4px;overflow-wrap:anywhere}
+h3{font:bold 17px var(--ui);margin:18px 0 8px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));border:1px solid var(--line);background:var(--card);margin:12px 0}
+.tile{padding:12px 14px}
+.tile b{display:block;font:bold 28px/1.1 var(--ui)}
+.tile span{color:var(--soft);font-size:15px}
+.track{height:12px;background:#d3cab5;border-radius:0 4px 4px 0;overflow:hidden}
+.track i{display:block;height:100%;background:var(--ink)}
+ul.medals{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+ul.medals li{border:1px solid var(--soft);background:var(--card);padding:6px 10px}
+.hb{display:grid;grid-template-columns:minmax(90px,150px) 1fr 44px;gap:10px;align-items:center;padding:4px 0}
+.hb .v{text-align:right;font-variant-numeric:tabular-nums}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.cmp{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:130px 1fr;gap:12px}
+.cmp .row{display:grid;grid-template-columns:1fr 64px;gap:10px;align-items:center;min-height:22px}
+.cmp .row i{display:block;height:12px;border-radius:0 4px 4px 0}
+.cmp .row span{text-align:right;font-variant-numeric:tabular-nums}
+.cmp .best{font-weight:bold}
+@media(max-width:560px){.tabs button{padding:12px 9px}.filters{display:grid;grid-template-columns:1fr 1fr}.filters select,.filters input{width:100%}.filters label{min-width:0}.cmp{grid-template-columns:1fr;gap:4px}}
+.chart{position:relative;background:var(--card);border:1px solid var(--line);padding:8px}
+.chart svg{display:block;width:100%;height:auto}
+.chart text{font:13px Arial,sans-serif;fill:var(--soft)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--paper);padding:8px 10px;font:14px/1.4 var(--ui);border-radius:3px;top:12px;white-space:nowrap}
+footer{margin-top:30px;border-top:3px solid var(--ink);padding-top:8px;font-size:14px;color:var(--soft)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast"><h1>PILOT RECORDS</h1><p>WWII: The Invasion of the Ace&rsquo;s</p></header>
+  <nav class="tabs" role="tablist" id="tabs">
+    <button role="tab" data-t="standings">Standings</button><button role="tab" data-t="pilot">Pilot</button><button role="tab" data-t="compare">Compare</button><button role="tab" data-t="aces">Ace Hunter</button>
+  </nav>
+  <div class="filters" id="filters">
+    <label>Period<select id="period"></select></label>
+    <label data-for="standings aces">Side<select id="side"><option value="">Both sides</option><option value="blue">Allied</option><option value="red">Axis</option></select></label>
+    <label data-for="standings" id="targetBox">Kills of<select id="target"></select></label>
+    <label data-for="standings aces">Find a pilot<input id="find" type="search" autocomplete="off" placeholder="Name"></label>
+    <label data-for="pilot">Pilot<select id="who"></select></label>
+    <label data-for="compare">First pilot<select id="p0"></select></label><label data-for="compare">Second pilot<select id="p1"></select></label><label data-for="compare">Third pilot<select id="p2"></select></label>
+    <button class="go" data-for="standings" id="goCompare" disabled>Compare ticked pilots</button>
+    <button class="go" data-for="pilot compare" id="share">Copy link</button>
+  </div>
+  <main id="main"><p class="note">Loading the records&hellip;</p></main>
+  <footer id="foot"></footer>
+</div>
+<script>
+'use strict';
+const SITE='https://spaceacegaming.github.io/normandy-herald/';
+const BASE=location.hostname==='spaceacegaming.github.io'?'':SITE;
+const $=id=>document.getElementById(id), main=$('main');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const num=n=>typeof n==='number'?(Number.isInteger(n)?n.toLocaleString('en-US'):n.toFixed(1)):'–';
+const SIDE={blue:'Allied',red:'Axis'}, COL=['var(--c1)','var(--c2)','var(--c3)'];
+const TARGET={fighter:'Fighters',bomber:'Bombers',player:'Enemy pilots',ace:'High value targets and aces',aaa:'AA guns',vehicle:'Vehicles',ship:'Ships',static:'Structures',other:'Other'};
+// career points, Allied rank, Axis rank, wars fought, wars won (as in Pilot_Career.lua)
+const RANKS=[[0,'Sergeant','Unteroffizier',0,0],[100,'Flight Sergeant','Feldwebel',0,0],[300,'Pilot Officer','Leutnant',0,0],[700,'Flying Officer','Oberleutnant',0,0],[1500,'Flight Lieutenant','Hauptmann',0,0],[3000,'Squadron Leader','Major',1,0],[6000,'Wing Commander','Oberstleutnant',1,0],[10000,'Group Captain','Oberst',2,1],[16000,'Air Commodore','Generalmajor',3,1]];
+const M={points:'Points',air:'Air kills',ground:'Ground kills',hvt:'High value targets',captures:'Captures',tasks:'Tasks',orders:'HQ orders',losses:'Losses',ratio:'Air kills per loss',sites:'Depots and sites',sorties:'Sorties',home:'Flown home',best_streak:'Best home streak',wars:'Wars',wars_won:'Wars won',medals:'Medals',kind:'Kills'};
+let D=null,FULL=false,S={tab:'standings',period:'war',side:'',target:'',find:'',sort:'points',dir:-1,ticked:[],who:'',cmp:['','','']};
+const byName=n=>D.pilots.find(p=>p.pilot===n);
+
+const get=f=>fetch(BASE+f+'?t='+Date.now()).then(r=>{if(!r.ok)throw Error(f);return r.json()});
+async function load(){
+  try{D=await get('pilots.json');FULL=true}
+  catch(e){   // before the Herald publishes pilots.json: what the site already has
+    const [h,b,a]=await Promise.all(['hall.json','leaderboard.json','aces.json'].map(f=>get(f).catch(()=>null)));
+    if(!h&&!b)throw e;
+    const m={},of=n=>m[n]=m[n]||{pilot:n,days:{},aces:{},medals:[],score:0,rank:''};
+    (b||[]).forEach(r=>of(r.pilot).score=r.points);
+    (h||[]).forEach(r=>{const {pilot,side,rank,short,medals,...c}=r;Object.assign(of(pilot),{side,rank,short,medals,career:c})});
+    const pl=a&&a.players&&!Array.isArray(a.players)?a.players:{};
+    for(const n in pl){const p=of(n);p.aces=pl[n].byAce||{};p.side=p.side||pl[n].side}
+    D={pilots:Object.values(m),roster:a&&a.roster||{}};
+  }
+  D.pilots.forEach(p=>{if(Array.isArray(p.aces))p.aces={}});
+}
+const PERIODS=()=>FULL?[['war','This war'],['7','Last 7 days'],['1','Today'],['career','All wars (career)']]:[['career','All wars (career)'],['war','This war']];
+function daysIn(p){
+  const ds=Object.keys(p.days||{}).sort();
+  if(S.period==='war'||S.period==='career')return ds;
+  const t=new Date(D.today+'T12:00:00Z');t.setUTCDate(t.getUTCDate()-(+S.period-1));
+  const from=t.toISOString().slice(0,10);return ds.filter(d=>d>=from);
+}
+function stats(p){
+  if(S.period==='career'){const c=p.career;return c?{...c,medals:p.medals.length}:null}
+  if(!FULL)return{points:p.score};
+  const o={points:0,air:0,ground:0,hvt:0,captures:0,sites:0,tasks:0,orders:0,losses:0},t={},h={},ds=daysIn(p);
+  ds.forEach(d=>{const x=p.days[d];for(const k in o)o[k]+=x[k]||0;for(const k in x.t||{})t[k]=(t[k]||0)+x.t[k];for(const k in x.h||{})h[k]=(h[k]||0)+x.h[k]});
+  if(S.period==='war')o.points=p.score;else if(!ds.length)return null;
+  o.ratio=o.losses?o.air/o.losses:null;
+  Object.defineProperty(o,'t',{value:t});Object.defineProperty(o,'h',{value:h});
+  if(S.target)o.kind=t[S.target]||0;
+  return o;
+}
+const cols=()=>S.period==='career'?['points','air','ground'].concat(FULL?['hvt','captures','tasks']:[],['sorties','home','best_streak','medals','wars_won']):FULL?['points'].concat(S.target?['kind']:[],['air','ground','hvt','captures','tasks','losses','ratio']):['points'];
+const label=k=>k==='kind'?TARGET[S.target]:M[k];
+const title=p=>(p.rank?p.rank+' · ':'')+(SIDE[p.side]||'Side not recorded');
+const periodName=()=>PERIODS().find(x=>x[0]===S.period)[1];
+
+function standings(){
+  const cs=cols();if(!cs.includes(S.sort)){S.sort='points';S.dir=-1}
+  let rows=D.pilots.map(p=>({p,s:stats(p)})).filter(r=>r.s&&(!S.side||r.p.side===S.side)&&r.p.pilot.toLowerCase().includes(S.find.toLowerCase()));
+  const v=r=>r.s[S.sort]==null?-Infinity:r.s[S.sort];
+  rows.sort((a,b)=>(v(a)===v(b)?b.s.points-a.s.points:(v(a)<v(b)?-1:1)*S.dir)||a.p.pilot.localeCompare(b.p.pilot));
+  const top=Math.max(1,...rows.map(r=>r.s[S.sort]||0));
+  if(!rows.length){main.innerHTML='<p class="note">No pilots match. Try another period or side, or clear the name.</p>';return}
+  main.innerHTML=(FULL?'':'<p class="note">Losses, target types and dates appear once the Herald publishes its full records.</p>')+
+  '<div class="scroll"><table><thead><tr><th class="plain l">Tick</th><th class="plain">#</th><th class="plain l">Pilot</th>'+cs.map(k=>`<th${k===S.sort?` aria-sort="${S.dir<0?'descending':'ascending'}"`:''}><button data-sort="${k}">${esc(label(k))}${k===S.sort?(S.dir<0?' ↓':' ↑'):''}</button></th>`).join('')+'</tr></thead><tbody>'+
+  rows.map((r,i)=>`<tr><td class="l"><input type="checkbox" data-tick="${esc(r.p.pilot)}" aria-label="Compare ${esc(r.p.pilot)}"${S.ticked.includes(r.p.pilot)?' checked':''}></td><td>${i+1}</td><td class="l"><button class="name" data-open="${esc(r.p.pilot)}">${esc(r.p.pilot)}</button><div class="sub">${esc(title(r.p))}</div></td>`+
+   cs.map(k=>`<td>${num(r.s[k])}${k===S.sort?`<div class="bar" style="width:${Math.max(0,(r.s[k]||0)/top*100)}%;margin:4px 0 0 auto"></div>`:''}</td>`).join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+const bars=(o,names)=>{const e=Object.entries(o).sort((a,b)=>b[1]-a[1]),m=Math.max(1,...e.map(x=>x[1]));return e.map(([k,n])=>`<div class="hb"><span>${esc(names(k))}</span><div class="bar" style="height:12px;width:${n/m*100}%"></div><span class="v">${num(n)}</span></div>`).join('')};
+const aceName=k=>(D.roster[k]||{}).title||k;
+function rankBox(p){
+  const c=p.career;if(!c)return'<p class="note">No career record yet. It starts with the next kill or sortie.</p>';
+  const red=p.side==='red'?2:1;let i=0;RANKS.forEach((r,k)=>{if(c.points>=r[0]&&c.wars>=r[3]&&c.wars_won>=r[4])i=k});
+  const n=RANKS[i+1];if(!n)return'<p>Highest rank reached.</p>';
+  const need=[];if(c.points<n[0])need.push(num(n[0]-c.points)+' more points');if(c.wars<n[3])need.push((n[3]-c.wars)+' more war(s) fought');if(c.wars_won<n[4])need.push((n[4]-c.wars_won)+' war won');
+  const pct=Math.max(0,Math.min(100,(c.points-RANKS[i][0])/(n[0]-RANKS[i][0])*100));
+  return`<h3>Next rank: ${n[red]}</h3><div class="track"><i style="width:${pct}%"></i></div><p class="sub">${need.join(', ')}</p>`;
+}
+function pilotView(){
+  const p=byName(S.who);if(!p){main.innerHTML='<p class="note">Choose a pilot.</p>';return}
+  const s=stats(p),keys=s?Object.keys(s).filter(k=>M[k]&&k!=='kind'&&k!=='streak'):[];
+  let h=`<h2>${esc(p.pilot)}</h2><div class="sub">${esc(title(p))}</div>`;
+  h+=s?`<div class="tiles">${keys.map(k=>`<div class="tile"><b>${num(s[k])}</b><span>${M[k]}</span></div>`).join('')}</div>`:`<p class="note">Nothing recorded for ${esc(p.pilot)} in this period (${periodName()}).</p>`;
+  h+='<div class="grid two"><section>'+rankBox(p)+'<h3>Medals</h3>'+(p.medals.length?'<ul class="medals">'+p.medals.map(m=>`<li>${esc(m)}</li>`).join('')+'</ul>':'<p class="note">None yet.</p>')+'</section><section>';
+  if(s&&s.t&&Object.keys(s.t).length)h+='<h3>What was destroyed</h3>'+bars(s.t,k=>TARGET[k]||k);
+  h+='<h3>Aces shot down, all wars</h3>'+(Object.keys(p.aces).length?bars(p.aces,aceName):'<p class="note">None yet.</p>')+'</section></div>';
+  h+='<div id="chart"></div>';main.innerHTML=h;
+  if(FULL&&S.period!=='career'&&s)chart([p],'Points per day',false);
+}
+function compare(){
+  const ps=S.cmp.map(byName),on=ps.filter(Boolean);
+  if(on.length<2){main.innerHTML='<p class="note">Choose at least two pilots.</p>';return}
+  const st=ps.map(p=>p&&stats(p)),keys=[...new Set(st.flatMap(s=>s?Object.keys(s):[]))].filter(k=>M[k]&&k!=='kind'&&k!=='wars');
+  let h='<div class="key">'+ps.map((p,i)=>p?`<span><span class="dot" style="background:${COL[i]}"></span><b>${esc(p.pilot)}</b> <span class="sub">${esc(title(p))}</span></span>`:'').join('')+'</div>';
+  const none=ps.filter((p,i)=>p&&!st[i]);if(none.length)h+=`<p class="note">Nothing recorded in this period for ${none.map(p=>esc(p.pilot)).join(' and ')}.</p>`;
+  h+=keys.map(k=>{const v=st.map(s=>s?s[k]:null),ok=v.filter(x=>x!=null),m=Math.max(...ok),b=k==='losses'?Math.min(...ok):m,tie=ok.filter(x=>x===b).length>1;
+   return`<div class="cmp"><div>${M[k]}</div><div>`+ps.map((p,i)=>p&&st[i]?`<div class="row${v[i]===b&&!tie?' best':''}" title="${esc(p.pilot)}: ${num(v[i])}"><i style="background:${COL[i]};width:${m>0?Math.max(0,(v[i]||0)/m*100):0}%"></i><span>${num(v[i])}</span></div>`:'').join('')+'</div></div>'}).join('');
+  const aces=[...new Set(on.flatMap(p=>Object.keys(p.aces)))];
+  if(aces.length)h+='<h3>Aces shot down, all wars</h3><div class="scroll"><table><thead><tr><th class="plain l">Ace</th>'+on.map(p=>`<th class="plain">${esc(p.pilot)}</th>`).join('')+'</tr></thead><tbody>'+aces.map(a=>`<tr><td class="l">${esc(aceName(a))}</td>${on.map(p=>`<td>${p.aces[a]||0}</td>`).join('')}</tr>`).join('')+'</tbody></table></div>';
+  main.innerHTML=h+'<div id="chart"></div>';
+  if(FULL&&S.period!=='career')chart(ps,'Points added up, day by day',true);
+}
+function chart(ps,name,line){
+  const all=ps.filter(Boolean).flatMap(daysIn).sort();if(!all.length)return;
+  const days=[];for(let t=new Date(all[0]+'T12:00:00Z'),e=new Date((D.today>all[all.length-1]?D.today:all[all.length-1])+'T12:00:00Z');t<=e;t.setUTCDate(t.getUTCDate()+1))days.push(t.toISOString().slice(0,10));
+  if(line&&days.length<2)return;
+  const val=ps.map(p=>{if(!p)return null;let n=0;const inside=new Set(daysIn(p));return days.map(d=>{const v=inside.has(d)?p.days[d].points||0:0;n+=v;return line?n:v})});
+  const flat=val.filter(Boolean).flat(),raw=Math.max(10,...flat),mag=10**Math.floor(Math.log10(raw)),step=[.25,.5,1,2].map(x=>x*mag).find(x=>raw/x<=4)||mag*2.5,hi=Math.ceil(raw/step)*step,lo=Math.min(0,Math.floor(Math.min(...flat)/step)*step);
+  const W=Math.max(320,Math.min(1040,main.clientWidth-18)),H=250,L=52,R=14,T=14,B=30,bw=(W-L-R)/days.length,x=i=>L+bw*(i+.5),y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+  const short=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'}),every=Math.ceil(days.length/(W/90));
+  let g='';for(let v=lo;v<=hi+1e-9;v+=step)g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0?'#5a5246':'#d3cab5'}"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${num(v)}</text>`;
+  days.forEach((d,i)=>{if(i%every===0)g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${short(d)}</text>`});
+  g+='<line id="cross" y1="'+T+'" y2="'+(H-B)+'" stroke="#5a5246" visibility="hidden"/>';
+  if(line)val.forEach((v,k)=>{if(!v)return;g+=`<polyline fill="none" stroke-width="2.5" stroke-linejoin="round" style="stroke:${COL[k]}" points="${v.map((n,i)=>x(i)+','+y(n)).join(' ')}"/>`+`<circle cx="${x(v.length-1)}" cy="${y(v[v.length-1])}" r="5" style="fill:${COL[k]};stroke:var(--card);stroke-width:2"/>`});
+  else val[0].forEach((n,i)=>{const w=Math.min(36,bw-4),a=y(Math.max(0,n)),h=Math.abs(y(n)-y(0));if(n)g+=`<rect x="${x(i)-w/2}" y="${a}" width="${w}" height="${h}" rx="3" fill="#16140f"/>`});
+  const box=$('chart');box.innerHTML=`<h3>${name}</h3><div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${name}">${g}</svg><div class="tip" hidden></div></div>`;
+  const c=box.querySelector('.chart'),svg=c.querySelector('svg'),tip=c.querySelector('.tip'),cr=c.querySelector('#cross');
+  c.onpointermove=e=>{const r=svg.getBoundingClientRect(),i=Math.max(0,Math.min(days.length-1,Math.floor(((e.clientX-r.left)/r.width*W-L)/bw)));
+    cr.setAttribute('x1',x(i));cr.setAttribute('x2',x(i));cr.setAttribute('visibility','visible');tip.hidden=false;
+    tip.innerHTML='<b>'+short(days[i])+'</b>'+ps.map((p,k)=>p?`<br>${line?`<span class="dot" style="background:${COL[k]}"></span>`:''}${esc(p.pilot)}: ${num(val[k][i])}`:'').join('');
+    const px=x(i)/W*r.width;tip.style.left=(px>r.width/2?Math.max(4,px-tip.offsetWidth-8):px+16)+'px'};
+  c.onpointerleave=()=>{tip.hidden=true;cr.setAttribute('visibility','hidden')};
+}
+function aces(){
+  const hunters=D.pilots.filter(p=>(!S.side||p.side===S.side)&&p.pilot.toLowerCase().includes(S.find.toLowerCase())),keys=Object.keys(D.roster).filter(k=>!S.side||D.roster[k].side!==S.side);
+  if(!keys.length){main.innerHTML='<p class="note">No aces on file yet.</p>';return}
+  const rows=keys.map(k=>{const by=hunters.map(p=>[p.pilot,p.aces[k]||0]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);return{k,r:D.roster[k],by,n:by.reduce((a,b)=>a+b[1],0)}}).sort((a,b)=>b.n-a.n||a.r.title.localeCompare(b.r.title));
+  main.innerHTML='<p class="note">How many times each pilot has shot down each named ace, across all wars.</p><div class="scroll"><table><thead><tr><th class="plain l">Ace</th><th class="plain">Shot down</th><th class="plain l">By</th></tr></thead><tbody>'+
+  rows.map(x=>`<tr><td class="l"><b>${esc(x.r.title)}</b><div class="sub">${esc(SIDE[x.r.side])} · ${esc(x.r.plane)}<br>${esc(x.r.unit)}</div></td><td>${x.n}</td><td class="l" style="white-space:normal">${x.by.map(b=>`<button class="name" data-open="${esc(b[0])}">${esc(b[0])}</button> × ${b[1]}`).join('<br>')||'<span class="sub">Nobody yet</span>'}</td></tr>`).join('')+'</tbody></table></div>';
+}
+function options(el,list,v,blank){el.innerHTML=(blank!=null?`<option value="">${blank}</option>`:'')+list.map(o=>`<option value="${esc(o[0])}"${o[0]===v?' selected':''}>${esc(o[1])}</option>`).join('')}
+function draw(){
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===S.tab));
+  document.querySelectorAll('[data-for]').forEach(e=>e.hidden=!e.dataset.for.split(' ').includes(S.tab));
+  if(S.period==='career'||!FULL)$('targetBox').hidden=true;
+  $('period').parentNode.hidden=S.tab==='aces';
+  const names=D.pilots.map(p=>[p.pilot,p.pilot]).sort((a,b)=>a[1].localeCompare(b[1]));
+  options($('period'),PERIODS(),S.period);options($('who'),names,S.who);[0,1,2].forEach(i=>options($('p'+i),names,S.cmp[i],i===2?'None':'Choose'));
+  $('goCompare').disabled=S.ticked.length<2;$('goCompare').textContent=S.ticked.length>=2?`Compare ${S.ticked.length} pilots`:'Tick 2 or 3 to compare';
+  ({standings,pilot:pilotView,compare,aces})[S.tab]();
+  const q=new URLSearchParams({view:S.tab,period:S.period});if(S.tab==='pilot')q.set('pilot',S.who);if(S.tab==='compare')S.cmp.filter(Boolean).forEach(n=>q.append('with',n));
+  try{history.replaceState(null,'','#'+q)}catch(e){}
+}
+function start(){
+  const q=new URLSearchParams(location.hash.slice(1)),v=q.get('view'),best=[...D.pilots].sort((a,b)=>b.score-a.score).map(p=>p.pilot);
+  S.period=PERIODS().some(p=>p[0]===q.get('period'))?q.get('period'):PERIODS()[0][0];
+  if(['standings','pilot','compare','aces'].includes(v))S.tab=v;
+  S.who=byName(q.get('pilot'))?q.get('pilot'):best[0]||'';
+  const w=q.getAll('with').filter(byName).slice(0,3);S.cmp=(w.length>1?w:best.slice(0,2)).concat(['','','']).slice(0,3);
+  const kinds=new Set(D.pilots.flatMap(p=>Object.values(p.days).flatMap(d=>Object.keys(d.t||{}))));
+  options($('target'),Object.entries(TARGET).filter(t=>kinds.has(t[0])),'','All targets');
+  $('foot').textContent=(D.updated?'Records updated '+new Date(D.updated*1000).toLocaleString([], {dateStyle:'medium',timeStyle:'short'})+'. ':'')+'A Space Ace Gaming production.';
+  draw();
+}
+$('tabs').onclick=e=>{const t=e.target.dataset.t;if(t){S.tab=t;draw()}};
+$('period').onchange=e=>{S.period=e.target.value;if(S.period==='career')S.target=$('target').value='';draw()};
+$('side').onchange=e=>{S.side=e.target.value;draw()};
+$('target').onchange=e=>{S.target=e.target.value;S.sort=S.target?'kind':'points';S.dir=-1;draw()};
+$('find').oninput=e=>{S.find=e.target.value;draw()};
+$('who').onchange=e=>{S.who=e.target.value;draw()};
+[0,1,2].forEach(i=>$('p'+i).onchange=e=>{const v=e.target.value;S.cmp=S.cmp.map((n,k)=>k===i?v:n===v?'':n);draw()});
+$('goCompare').onclick=()=>{S.cmp=S.ticked.concat(['','','']).slice(0,3);S.tab='compare';draw()};
+$('share').onclick=e=>{const b=e.target,url=SITE+'stats.html'+location.hash,done=t=>{b.textContent=t;setTimeout(()=>b.textContent='Copy link',1800)};
+  navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(url).then(()=>done('Copied'),()=>prompt('Copy this link:',url)):prompt('Copy this link:',url)};
+main.addEventListener('click',e=>{const o=e.target.closest('[data-open]'),s=e.target.closest('[data-sort]');
+  if(o){S.who=o.dataset.open;S.tab='pilot';draw()}
+  if(s){const k=s.dataset.sort;S.dir=S.sort===k?-S.dir:-1;S.sort=k;draw()}});
+main.addEventListener('change',e=>{const n=e.target.dataset.tick;if(n==null)return;S.ticked=e.target.checked?S.ticked.concat(n).slice(-3):S.ticked.filter(x=>x!==n);draw()});
+load().then(start).catch(()=>{main.innerHTML='<p class="note">The records could not be loaded. Check your connection and refresh the page.</p>'});
+</script>
+</body>
+</html>
