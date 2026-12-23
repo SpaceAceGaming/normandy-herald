@@ -99,7 +99,7 @@ const SIDE={blue:'Allied',red:'Axis'}, COL=['var(--c1)','var(--c2)','var(--c3)']
 const TARGET={fighter:'Fighters',bomber:'Bombers',player:'Enemy pilots',ace:'High value targets and aces',aaa:'AA guns',vehicle:'Vehicles',ship:'Ships',static:'Structures',other:'Other'};
 // career points, Allied rank, Axis rank, wars fought, wars won (as in Pilot_Career.lua)
 const RANKS=[[0,'Sergeant','Unteroffizier',0,0],[100,'Flight Sergeant','Feldwebel',0,0],[300,'Pilot Officer','Leutnant',0,0],[700,'Flying Officer','Oberleutnant',0,0],[1500,'Flight Lieutenant','Hauptmann',0,0],[3000,'Squadron Leader','Major',1,0],[6000,'Wing Commander','Oberstleutnant',1,0],[10000,'Group Captain','Oberst',2,1],[16000,'Air Commodore','Generalmajor',3,1]];
-const M={points:'Points',air:'Air kills',ground:'Ground kills',hvt:'High value targets',captures:'Captures',tasks:'Tasks',orders:'HQ orders',losses:'Losses',ratio:'Air kills per loss',sites:'Depots and sites',sorties:'Sorties',home:'Flown home',best_streak:'Best home streak',wars:'Wars',wars_won:'Wars won',medals:'Medals',kind:'Kills'};
+const M={points:'Points',air:'Air kills',ground:'Ground kills',hvt:'High value targets',captures:'Captures',tasks:'Tasks',orders:'HQ orders',losses:'Losses',ratio:'Air kills per loss',sites:'Depots and sites',sorties:'Sorties of 10+ min',home:'Flown home',best_streak:'Best home streak',wars:'Wars',wars_won:'Wars won',medals:'Medals',kind:'Kills'};
 let D=null,FULL=false,S={tab:'standings',period:'war',side:'',target:'',find:'',sort:'points',dir:-1,ticked:[],who:'',cmp:['','','']};
 const byName=n=>D.pilots.find(p=>p.pilot===n);
 
