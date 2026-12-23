@@ -79,6 +79,7 @@ footer{margin-top:30px;border-top:3px solid var(--ink);padding-top:8px;font-size
     <label>Period<select id="period"></select></label>
     <label data-for="standings aces">Side<select id="side"><option value="">Both sides</option><option value="blue">Allied</option><option value="red">Axis</option></select></label>
     <label data-for="standings" id="targetBox">Kills of<select id="target"></select></label>
+    <label data-for="standings pilot compare" id="planeBox">Aircraft<select id="plane"></select></label>
     <label data-for="standings aces">Find a pilot<input id="find" type="search" autocomplete="off" placeholder="Name"></label>
     <label data-for="pilot">Pilot<select id="who"></select></label>
     <label data-for="compare">First pilot<select id="p0"></select></label><label data-for="compare">Second pilot<select id="p1"></select></label><label data-for="compare">Third pilot<select id="p2"></select></label>
@@ -100,7 +101,9 @@ const TARGET={fighter:'Fighters',bomber:'Bombers',player:'Enemy pilots',ace:'Hig
 // career points, Allied rank, Axis rank, wars fought, wars won (as in Pilot_Career.lua)
 const RANKS=[[0,'Sergeant','Unteroffizier',0,0],[100,'Flight Sergeant','Feldwebel',0,0],[300,'Pilot Officer','Leutnant',0,0],[700,'Flying Officer','Oberleutnant',0,0],[1500,'Flight Lieutenant','Hauptmann',0,0],[3000,'Squadron Leader','Major',1,0],[6000,'Wing Commander','Oberstleutnant',1,0],[10000,'Group Captain','Oberst',2,1],[16000,'Air Commodore','Generalmajor',3,1]];
 const M={points:'Points',air:'Air kills',ground:'Ground kills',hvt:'High value targets',captures:'Captures',tasks:'Tasks',orders:'HQ orders',losses:'Losses',ratio:'Air kills per loss',sites:'Depots and sites',sorties:'Sorties of 10+ min',home:'Flown home',best_streak:'Best home streak',wars:'Wars',wars_won:'Wars won',medals:'Medals',kind:'Kills'};
-let D=null,FULL=false,S={tab:'standings',period:'war',side:'',target:'',find:'',sort:'points',dir:-1,ticked:[],who:'',cmp:['','','']};
+const PLANES={'P-51D-30-NA':'P-51D Mustang','P-51D':'P-51D Mustang','TF-51D':'TF-51D Mustang','P-47D-40':'P-47D Thunderbolt','P-47D-30':'P-47D Thunderbolt','P-47D-30bl1':'P-47D Thunderbolt',SpitfireLFMkIX:'Spitfire Mk. IX',SpitfireLFMkIXCW:'Spitfire Mk. IX',MosquitoFBMkVI:'Mosquito FB VI','F4U-1D':'F4U Corsair','F4U-1D_CW':'F4U Corsair','Bf-109K-4':'Bf 109 K-4','FW-190A8':'Fw 190 A-8','FW-190D9':'Fw 190 D-9'};
+const planeName=k=>PLANES[k]||k;
+let D=null,FULL=false,S={tab:'standings',period:'war',side:'',target:'',plane:'',find:'',sort:'points',dir:-1,ticked:[],who:'',cmp:['','','']};
 const byName=n=>D.pilots.find(p=>p.pilot===n);
 
 const get=f=>fetch(BASE+f+'?t='+Date.now()).then(r=>{if(!r.ok)throw Error(f);return r.json()});
@@ -125,18 +128,24 @@ function daysIn(p){
   const t=new Date(D.today+'T12:00:00Z');t.setUTCDate(t.getUTCDate()-(+S.period-1));
   const from=t.toISOString().slice(0,10);return ds.filter(d=>d>=from);
 }
+// a day's counts, or only those flown in the chosen aircraft (types with the same name are one aircraft)
+const rowsOf=x=>S.plane?Object.keys(x.p||{}).filter(k=>planeName(k)===S.plane).map(k=>x.p[k]):[x];
+function byPlane(p){const o={};daysIn(p).forEach(d=>{const x=p.days[d].p||{};for(const k in x){const q=o[planeName(k)]=o[planeName(k)]||{points:0,air:0,ground:0,captures:0,losses:0};for(const m in q)q[m]+=x[k][m]||0}});return o}
 function stats(p){
   if(S.period==='career'){const c=p.career;return c?{...c,medals:p.medals.length}:null}
   if(!FULL)return{points:p.score};
   const o={points:0,air:0,ground:0,hvt:0,captures:0,sites:0,tasks:0,orders:0,losses:0},t={},h={},ds=daysIn(p);
-  ds.forEach(d=>{const x=p.days[d];for(const k in o)o[k]+=x[k]||0;for(const k in x.t||{})t[k]=(t[k]||0)+x.t[k];for(const k in x.h||{})h[k]=(h[k]||0)+x.h[k]});
-  if(S.period==='war')o.points=p.score;else if(!ds.length)return null;
+  let seen=!S.plane;
+  ds.flatMap(d=>rowsOf(p.days[d])).forEach(x=>{seen=true;for(const k in o)o[k]+=x[k]||0;for(const k in x.t||{})t[k]=(t[k]||0)+x.t[k];for(const k in x.h||{})h[k]=(h[k]||0)+x.h[k]});
+  if(!seen)return null;
+  if(S.period==='war'&&!S.plane)o.points=p.score;else if(!ds.length)return null;
+  if(S.plane){delete o.tasks;delete o.orders}
   o.ratio=o.losses?o.air/o.losses:null;
   Object.defineProperty(o,'t',{value:t});Object.defineProperty(o,'h',{value:h});
   if(S.target)o.kind=t[S.target]||0;
   return o;
 }
-const cols=()=>S.period==='career'?['points','air','ground'].concat(FULL?['hvt','captures','tasks']:[],['sorties','home','best_streak','medals','wars_won']):FULL?['points'].concat(S.target?['kind']:[],['air','ground','hvt','captures','tasks','losses','ratio']):['points'];
+const cols=()=>S.period==='career'?['points','air','ground'].concat(FULL?['hvt','captures','tasks']:[],['sorties','home','best_streak','medals','wars_won']):FULL?['points'].concat(S.target?['kind']:[],['air','ground','hvt','captures'].concat(S.plane?[]:['tasks'],['losses','ratio'])):['points'];
 const label=k=>k==='kind'?TARGET[S.target]:M[k];
 const title=p=>(p.rank?p.rank+' · ':'')+(SIDE[p.side]||'Side not recorded');
 const periodName=()=>PERIODS().find(x=>x[0]===S.period)[1];
@@ -147,7 +156,7 @@ function standings(){
   const v=r=>r.s[S.sort]==null?-Infinity:r.s[S.sort];
   rows.sort((a,b)=>(v(a)===v(b)?b.s.points-a.s.points:(v(a)<v(b)?-1:1)*S.dir)||a.p.pilot.localeCompare(b.p.pilot));
   const top=Math.max(1,...rows.map(r=>r.s[S.sort]||0));
-  if(!rows.length){main.innerHTML='<p class="note">No pilots match. Try another period or side, or clear the name.</p>';return}
+  if(!rows.length){main.innerHTML='<p class="note">No pilots match. Try another period, side or aircraft, or clear the name.</p>';return}
   main.innerHTML=(FULL?'':'<p class="note">Losses, target types and dates appear once the Herald publishes its full records.</p>')+
   '<div class="scroll"><table><thead><tr><th class="plain l">Tick</th><th class="plain">#</th><th class="plain l">Pilot</th>'+cs.map(k=>`<th${k===S.sort?` aria-sort="${S.dir<0?'descending':'ascending'}"`:''}><button data-sort="${k}">${esc(label(k))}${k===S.sort?(S.dir<0?' ↓':' ↑'):''}</button></th>`).join('')+'</tr></thead><tbody>'+
   rows.map((r,i)=>`<tr><td class="l"><input type="checkbox" data-tick="${esc(r.p.pilot)}" aria-label="Compare ${esc(r.p.pilot)}"${S.ticked.includes(r.p.pilot)?' checked':''}></td><td>${i+1}</td><td class="l"><button class="name" data-open="${esc(r.p.pilot)}">${esc(r.p.pilot)}</button><div class="sub">${esc(title(r.p))}</div></td>`+
@@ -170,6 +179,8 @@ function pilotView(){
   h+=s?`<div class="tiles">${keys.map(k=>`<div class="tile"><b>${num(s[k])}</b><span>${M[k]}</span></div>`).join('')}</div>`:`<p class="note">Nothing recorded for ${esc(p.pilot)} in this period (${periodName()}).</p>`;
   h+='<div class="grid two"><section>'+rankBox(p)+'<h3>Medals</h3>'+(p.medals.length?'<ul class="medals">'+p.medals.map(m=>`<li>${esc(m)}</li>`).join('')+'</ul>':'<p class="note">None yet.</p>')+'</section><section>';
   if(s&&s.t&&Object.keys(s.t).length)h+='<h3>What was destroyed</h3>'+bars(s.t,k=>TARGET[k]||k);
+  const bp=FULL&&S.period!=='career'?Object.entries(byPlane(p)).sort((a,b)=>b[1].points-a[1].points):[];
+  if(bp.length)h+='<h3>By aircraft</h3><div class="scroll"><table><thead><tr><th class="plain l">Aircraft</th>'+['points','air','ground','captures','losses'].map(k=>`<th class="plain">${M[k]}</th>`).join('')+'</tr></thead><tbody>'+bp.map(([k,v])=>`<tr><td class="l">${esc(k)}</td>${['points','air','ground','captures','losses'].map(m=>`<td>${num(v[m])}</td>`).join('')}</tr>`).join('')+'</tbody></table></div>';
   h+='<h3>Aces shot down, all wars</h3>'+(Object.keys(p.aces).length?bars(p.aces,aceName):'<p class="note">None yet.</p>')+'</section></div>';
   h+='<div id="chart"></div>';main.innerHTML=h;
   if(FULL&&S.period!=='career'&&s)chart([p],'Points per day',false);
@@ -191,7 +202,7 @@ function chart(ps,name,line){
   const all=ps.filter(Boolean).flatMap(daysIn).sort();if(!all.length)return;
   const days=[];for(let t=new Date(all[0]+'T12:00:00Z'),e=new Date((D.today>all[all.length-1]?D.today:all[all.length-1])+'T12:00:00Z');t<=e;t.setUTCDate(t.getUTCDate()+1))days.push(t.toISOString().slice(0,10));
   if(line&&days.length<2)return;
-  const val=ps.map(p=>{if(!p)return null;let n=0;const inside=new Set(daysIn(p));return days.map(d=>{const v=inside.has(d)?p.days[d].points||0:0;n+=v;return line?n:v})});
+  const val=ps.map(p=>{if(!p)return null;let n=0;const inside=new Set(daysIn(p));return days.map(d=>{const v=inside.has(d)?rowsOf(p.days[d]).reduce((a,x)=>a+(x.points||0),0):0;n+=v;return line?n:v})});
   const flat=val.filter(Boolean).flat(),raw=Math.max(10,...flat),mag=10**Math.floor(Math.log10(raw)),step=[.25,.5,1,2].map(x=>x*mag).find(x=>raw/x<=4)||mag*2.5,hi=Math.ceil(raw/step)*step,lo=Math.min(0,Math.floor(Math.min(...flat)/step)*step);
   const W=Math.max(320,Math.min(1040,main.clientWidth-18)),H=250,L=52,R=14,T=14,B=30,bw=(W-L-R)/days.length,x=i=>L+bw*(i+.5),y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
   const short=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'}),every=Math.ceil(days.length/(W/90));
@@ -220,12 +231,13 @@ function draw(){
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===S.tab));
   document.querySelectorAll('[data-for]').forEach(e=>e.hidden=!e.dataset.for.split(' ').includes(S.tab));
   if(S.period==='career'||!FULL)$('targetBox').hidden=true;
+  if(S.period==='career'||!FULL||$('plane').options.length<2)$('planeBox').hidden=true;
   $('period').parentNode.hidden=S.tab==='aces';
   const names=D.pilots.map(p=>[p.pilot,p.pilot]).sort((a,b)=>a[1].localeCompare(b[1]));
   options($('period'),PERIODS(),S.period);options($('who'),names,S.who);[0,1,2].forEach(i=>options($('p'+i),names,S.cmp[i],i===2?'None':'Choose'));
   $('goCompare').disabled=S.ticked.length<2;$('goCompare').textContent=S.ticked.length>=2?`Compare ${S.ticked.length} pilots`:'Tick 2 or 3 to compare';
   ({standings,pilot:pilotView,compare,aces})[S.tab]();
-  const q=new URLSearchParams({view:S.tab,period:S.period});if(S.tab==='pilot')q.set('pilot',S.who);if(S.tab==='compare')S.cmp.filter(Boolean).forEach(n=>q.append('with',n));
+  const q=new URLSearchParams({view:S.tab,period:S.period});if(S.plane)q.set('aircraft',S.plane);if(S.tab==='pilot')q.set('pilot',S.who);if(S.tab==='compare')S.cmp.filter(Boolean).forEach(n=>q.append('with',n));
   try{history.replaceState(null,'','#'+q)}catch(e){}
 }
 function start(){
@@ -236,13 +248,17 @@ function start(){
   const w=q.getAll('with').filter(byName).slice(0,3);S.cmp=(w.length>1?w:best.slice(0,2)).concat(['','','']).slice(0,3);
   const kinds=new Set(D.pilots.flatMap(p=>Object.values(p.days).flatMap(d=>Object.keys(d.t||{}))));
   options($('target'),Object.entries(TARGET).filter(t=>kinds.has(t[0])),'','All targets');
+  const pl=[...new Set(D.pilots.flatMap(p=>Object.values(p.days).flatMap(d=>Object.keys(d.p||{}).map(planeName))))].sort();
+  if(pl.includes(q.get('aircraft'))&&S.period!=='career')S.plane=q.get('aircraft');
+  options($('plane'),pl.map(x=>[x,x]),S.plane,'All aircraft');
   $('foot').textContent=(D.updated?'Records updated '+new Date(D.updated*1000).toLocaleString([], {dateStyle:'medium',timeStyle:'short'})+'. ':'')+'A Space Ace Gaming production.';
   draw();
 }
 $('tabs').onclick=e=>{const t=e.target.dataset.t;if(t){S.tab=t;draw()}};
-$('period').onchange=e=>{S.period=e.target.value;if(S.period==='career')S.target=$('target').value='';draw()};
+$('period').onchange=e=>{S.period=e.target.value;if(S.period==='career')S.target=$('target').value=S.plane=$('plane').value='';draw()};
 $('side').onchange=e=>{S.side=e.target.value;draw()};
 $('target').onchange=e=>{S.target=e.target.value;S.sort=S.target?'kind':'points';S.dir=-1;draw()};
+$('plane').onchange=e=>{S.plane=e.target.value;draw()};
 $('find').oninput=e=>{S.find=e.target.value;draw()};
 $('who').onchange=e=>{S.who=e.target.value;draw()};
 [0,1,2].forEach(i=>$('p'+i).onchange=e=>{const v=e.target.value;S.cmp=S.cmp.map((n,k)=>k===i?v:n===v?'':n);draw()});
