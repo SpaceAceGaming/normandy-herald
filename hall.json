@@ -4,10 +4,10 @@
   "side": "blue",
   "rank": "Flying Officer",
   "short": "F/O",
-  "points": 1093,
+  "points": 1237,
   "air": 6,
-  "ground": 77,
-  "sorties": 4,
+  "ground": 93,
+  "sorties": 8,
   "home": 0,
   "best_streak": 0,
   "wars": 1,
@@ -24,18 +24,19 @@
   "side": "blue",
   "rank": "Flying Officer",
   "short": "F/O",
-  "points": 830,
+  "points": 995,
   "air": 4,
-  "ground": 75,
-  "sorties": 7,
-  "home": 4,
+  "ground": 91,
+  "sorties": 8,
+  "home": 5,
   "best_streak": 2,
   "wars": 1,
   "wars_won": 0,
   "medals": [
    "Conspicuous Gallantry Medal",
    "Air Medal",
-   "Airfield Assault Badge"
+   "Airfield Assault Badge",
+   "Order of the Golden Trout"
   ]
  },
  {
