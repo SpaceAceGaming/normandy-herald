@@ -13,10 +13,11 @@
   "wars": 1,
   "wars_won": 0,
   "medals": [
-   "Distinguished Flying Cross",
-   "Conspicuous Gallantry Medal",
-   "Air Medal",
-   "Airfield Assault Badge"
+   "Bronze Fighter Pilot",
+   "Bronze Ground Attack",
+   "Bronze Airfield Assault",
+   "Bronze Stronghold",
+   "Bronze High Value"
   ]
  },
  {
@@ -33,10 +34,12 @@
   "wars": 1,
   "wars_won": 0,
   "medals": [
-   "Conspicuous Gallantry Medal",
-   "Air Medal",
-   "Airfield Assault Badge",
-   "Order of the Golden Trout"
+   "Bronze Ace Hunter",
+   "Bronze Ground Attack",
+   "Bronze Airfield Assault",
+   "Bronze Stronghold",
+   "Bronze High Value",
+   "Golden Trout"
   ]
  },
  {
