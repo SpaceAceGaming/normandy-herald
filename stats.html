@@ -62,6 +62,18 @@ h3{font:700 19px var(--ui);margin:18px 0 8px}
 .track i{display:block;height:100%;background:var(--red)}
 ul.medals{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
 ul.medals li{border:1px solid var(--soft);background:var(--card);padding:6px 10px}
+.md{display:inline-block;width:var(--z,44px);height:var(--z,44px);background:url(assets/medals.webp) 0 0/calc(var(--z,44px)*8) calc(var(--z,44px)*6);vertical-align:middle;flex:none}
+.mrow{display:flex;flex-wrap:wrap;gap:2px 4px;margin-top:4px;white-space:normal;max-width:520px}
+.mw{position:relative;display:inline-block}
+.mw b{position:absolute;right:-3px;bottom:-2px;background:var(--ink);color:var(--light);font:700 12px/1.3 var(--ui);padding:0 4px;border-radius:8px}
+.mcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.mcard{display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:var(--card);padding:8px 10px;text-align:left}
+.mcard>div{min-width:0;flex:1}
+.mcard .track{height:8px;margin:5px 0 3px}
+.mcard strong{display:block;font-size:18px;line-height:1.2}
+.lead{border:0;background:none;padding:4px 0;font:600 15px var(--ui);cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-align:left}
+@media(max-width:560px){.mt{font-size:14px}.mt td,.mt th.plain{padding:8px 5px}.mt th button{padding:10px 4px}.mt th{font-size:13px}.mt .mrow{--k:1;max-width:150px}}
+.lv{display:inline-flex;align-items:center;gap:8px}
 .hb{display:grid;grid-template-columns:minmax(90px,150px) 1fr 44px;gap:10px;align-items:center;padding:4px 0}
 .hb .v{text-align:right;font-variant-numeric:tabular-nums}
 .key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0}
@@ -88,15 +100,17 @@ footer{margin-top:20px;font-size:16px;text-align:center;color:var(--light)}
   <nav class="top"><a href="./">Front Page</a><a href="stats.html" aria-current="page">Pilot Records</a><a class="join" href="https://discord.gg/WuKMFaGyFk">Join us on Discord</a></nav>
   <div class="sheet">
   <nav class="tabs" role="tablist" id="tabs">
-    <button role="tab" data-t="standings">Standings</button><button role="tab" data-t="pilot">Pilot</button><button role="tab" data-t="compare">Compare</button><button role="tab" data-t="aces">Ace Hunter</button>
+    <button role="tab" data-t="standings">Standings</button><button role="tab" data-t="pilot">Pilot</button><button role="tab" data-t="compare">Compare</button><button role="tab" data-t="medals">Medals</button><button role="tab" data-t="aces">Ace Hunter</button>
   </nav>
   <div class="body">
   <div class="filters" id="filters">
     <label>Period<select id="period"></select></label>
-    <label data-for="standings aces">Side<select id="side"><option value="">Both sides</option><option value="blue">Allied</option><option value="red">Axis</option></select></label>
+    <label data-for="medals">Medal<select id="medal"></select></label>
+    <label data-for="medals">Level<select id="level"><option value="">All levels</option><option value="3">Gold</option><option value="2">Silver</option><option value="1">Bronze</option><option value="0">Special</option></select></label>
+    <label data-for="standings aces medals">Side<select id="side"><option value="">Both sides</option><option value="blue">Allied</option><option value="red">Axis</option></select></label>
     <label data-for="standings" id="targetBox">Kills of<select id="target"></select></label>
     <label data-for="standings pilot compare" id="planeBox">Aircraft<select id="plane"></select></label>
-    <label data-for="standings aces">Find a pilot<input id="find" type="search" autocomplete="off" placeholder="Name"></label>
+    <label data-for="standings aces medals">Find a pilot<input id="find" type="search" autocomplete="off" placeholder="Name"></label>
     <label data-for="pilot">Pilot<select id="who"></select></label>
     <label data-for="compare">First pilot<select id="p0"></select></label><label data-for="compare">Second pilot<select id="p1"></select></label><label data-for="compare">Third pilot<select id="p2"></select></label>
     <button class="go" data-for="standings" id="goCompare" disabled>Compare ticked pilots</button>
@@ -120,7 +134,7 @@ const RANKS=[[0,'Sergeant','Unteroffizier',0,0],[100,'Flight Sergeant','Feldwebe
 const M={points:'Points',air:'Air kills',ground:'Ground kills',hvt:'High value targets',captures:'Captures',tasks:'Tasks',orders:'HQ orders',losses:'Losses',ratio:'Air kills per loss',sites:'Depots and sites',sorties:'Sorties of 10+ min',home:'Flown home',best_streak:'Best home streak',wars:'Wars',wars_won:'Wars won',medals:'Medals',kind:'Kills'};
 const PLANES={'P-51D-30-NA':'P-51D Mustang','P-51D':'P-51D Mustang','TF-51D':'TF-51D Mustang','P-47D-40':'P-47D Thunderbolt','P-47D-30':'P-47D Thunderbolt','P-47D-30bl1':'P-47D Thunderbolt',SpitfireLFMkIX:'Spitfire Mk. IX',SpitfireLFMkIXCW:'Spitfire Mk. IX',MosquitoFBMkVI:'Mosquito FB VI','F4U-1D':'F4U Corsair','F4U-1D_CW':'F4U Corsair','Bf-109K-4':'Bf 109 K-4','FW-190A8':'Fw 190 A-8','FW-190D9':'Fw 190 D-9'};
 const planeName=k=>PLANES[k]||k;
-let D=null,FULL=false,S={tab:'standings',period:'war',side:'',target:'',plane:'',find:'',sort:'points',dir:-1,ticked:[],who:'',cmp:['','','']};
+let D=null,FULL=false,S={tab:'standings',period:'war',side:'',target:'',plane:'',find:'',sort:'points',dir:-1,ticked:[],who:'',cmp:['','',''],medal:'',level:'',msort:''};
 const byName=n=>D.pilots.find(p=>p.pilot===n);
 
 const get=f=>fetch(BASE+f+'?t='+Date.now()).then(r=>{if(!r.ok)throw Error(f);return r.json()});
@@ -194,7 +208,7 @@ function pilotView(){
   const s=stats(p),keys=s?Object.keys(s).filter(k=>M[k]&&k!=='kind'&&k!=='streak'):[];
   let h=`<h2>${esc(p.pilot)}</h2><div class="sub">${esc(title(p))}</div>`;
   h+=s?`<div class="tiles">${keys.map(k=>`<div class="tile"><b>${num(s[k])}</b><span>${M[k]}</span></div>`).join('')}</div>`:`<p class="note">Nothing recorded for ${esc(p.pilot)} in this period (${periodName()}).</p>`;
-  h+='<div class="grid two"><section>'+rankBox(p)+'<h3>Medals</h3>'+(p.medals.length?'<ul class="medals">'+p.medals.map(m=>`<li>${esc(m)}</li>`).join('')+'</ul>':'<p class="note">None yet.</p>')+'</section><section>';
+  h+='<div class="grid two"><section>'+rankBox(p)+'<h3>Medals</h3>'+pilotMedals(p)+'</section><section>';
   if(s&&s.t&&Object.keys(s.t).length)h+='<h3>What was destroyed</h3>'+bars(s.t,k=>TARGET[k]||k);
   const bp=FULL&&S.period!=='career'?Object.entries(byPlane(p)).sort((a,b)=>b[1].points-a[1].points):[];
   if(bp.length)h+='<h3>By aircraft</h3><div class="scroll"><table><thead><tr><th class="plain l">Aircraft</th>'+['points','air','ground','captures','losses'].map(k=>`<th class="plain">${M[k]}</th>`).join('')+'</tr></thead><tbody>'+bp.map(([k,v])=>`<tr><td class="l">${esc(k)}</td>${['points','air','ground','captures','losses'].map(m=>`<td>${num(v[m])}</td>`).join('')}</tr>`).join('')+'</tbody></table></div>';
@@ -243,24 +257,68 @@ function aces(){
   main.innerHTML='<p class="note">How many times each pilot has shot down each named ace, across all wars.</p><div class="scroll"><table><thead><tr><th class="plain l">Ace</th><th class="plain">Shot down</th><th class="plain l">By</th></tr></thead><tbody>'+
   rows.map(x=>`<tr><td class="l"><b>${esc(x.r.title)}</b><div class="sub">${esc(SIDE[x.r.side])} · ${esc(x.r.plane)}<br>${esc(x.r.unit)}</div></td><td>${x.n}</td><td class="l" style="white-space:normal">${x.by.map(b=>`<button class="name" data-open="${esc(b[0])}">${esc(b[0])}</button> × ${b[1]}`).join('<br>')||'<span class="sub">Nobody yet</span>'}</td></tr>`).join('')+'</tbody></table></div>';
 }
+// ---- medals: the rules and everybody's counts come from the Herald (medals.py) ----
+const ORDER=['ace_blue','ace_red','fighter','ground','field','strong','duck','supply','hvt','pigeon','team','wolf'].flatMap(f=>[1,2,3].map(l=>f+l)).concat(['hunt','trout','full','aces','war','topgun','victory','tour'].map(k=>k+'0'));
+const LEVEL=['','Bronze','Silver','Gold'];
+const pic=(id,lv,z)=>{const i=ORDER.indexOf(id+lv);return`<span class="md" style="--z:${z}px;background-position:${-(i%8)*z}px ${-Math.floor(i/8)*z}px"></span>`};
+const KINDS=()=>D.medals.families.flatMap(f=>f.id==='ace'?[{...f,id:'ace_blue',name:'Ace Hunter (Allies)'},{...f,id:'ace_red',name:'Ace Hunter (Axis)'}]:[f]).concat(D.medals.special.map(m=>({...m,once:true})));
+const kind=id=>KINDS().find(k=>k.id===id)||{name:id,once:true,what:''};
+const levelName=m=>(m.level?LEVEL[m.level]:kind(m.id).name)+(m.times>1?' x'+m.times:'');
+const medalName=m=>m.level?LEVEL[m.level]+' '+kind(m.id).name+(m.times>1?' x'+m.times:''):levelName(m);
+const chip=(m,z)=>`<span class="mw" title="${esc(medalName(m))}" role="img" aria-label="${esc(medalName(m))}">${pic(m.id,m.level,z)}${m.times>1?`<b>x${m.times}</b>`:''}</span>`;
+function nextUp(k,n){const s=k.steps;return n<s[0]?[s[0],'Bronze']:n<s[1]?[s[1],'Silver']:n<s[2]?[s[2],'Gold']:[(Math.floor(n/s[2])+1)*s[2],'Gold x'+(Math.floor(n/s[2])+1)]}
+const holders=id=>D.pilots.map(p=>({p,n:(p.count||{})[id]||0,m:p.medals.find(m=>m.id===id)})).filter(r=>r.n&&(!S.side||r.p.side===S.side)&&r.p.pilot.toLowerCase().includes(S.find.toLowerCase())).sort((a,b)=>b.n-a.n||a.p.pilot.localeCompare(b.p.pilot));
+const who=p=>`<button class="name" data-open="${esc(p.pilot)}">${esc(p.pilot)}</button><div class="sub">${esc(title(p))}</div>`;
+function medals(){
+  if(!D.medals){main.innerHTML='<p class="note">The medal board appears once the Herald publishes its full records.</p>';return}
+  if(S.medal){
+    const k=kind(S.medal);let rows=holders(k.id);if(S.level!=='')rows=rows.filter(r=>r.m&&r.m.level===+S.level);
+    let h=`<h2>${esc(k.name)}</h2><p class="note">${esc(k.what)}.${k.once?'':` Bronze at ${num(k.steps[0])}, silver at ${num(k.steps[1])}, gold at ${num(k.steps[2])}, and gold again every ${num(k.steps[2])}.`}</p>`;
+    h+=rows.length?'<div class="scroll"><table><thead><tr><th class="plain">#</th><th class="plain l">Pilot</th><th class="plain l">Medal</th><th class="plain">'+(k.once?'Times':'Count')+'</th>'+(k.once?'':'<th class="plain l">Next</th>')+'</tr></thead><tbody>'+rows.map((r,i)=>{const nx=k.once?null:nextUp(k,r.n);
+      return`<tr><td>${i+1}</td><td class="l">${who(r.p)}</td><td class="l">${r.m?`<span class="lv">${pic(r.m.id,r.m.level,56)}<b>${esc(levelName(r.m))}</b></span>`:'<span class="sub">None yet</span>'}</td><td>${num(r.n)}</td>${nx?`<td class="l" style="min-width:150px">${nx[1]} at ${num(nx[0])}<div class="track" style="height:8px;margin-top:4px"><i style="width:${r.n/nx[0]*100}%"></i></div></td>`:''}</tr>`}).join('')+'</tbody></table></div>'
+      :`<p class="note">${S.level!==''?`Nobody holds this medal in ${S.level==='0'?'a special class':LEVEL[S.level].toLowerCase()} right now.`:'Nobody has started on this one yet. Be the first.'}</p>`;
+    main.innerHTML=h;return}
+  const lv=S.level===''?null:+S.level,sum=(p,l)=>p.medals.filter(m=>m.level===l).reduce((a,m)=>a+m.times,0);
+  let rows=D.pilots.filter(p=>p.medals.length&&(!S.side||p.side===S.side)&&p.pilot.toLowerCase().includes(S.find.toLowerCase())).map(p=>({p,c:[sum(p,0),sum(p,1),sum(p,2),sum(p,3)],all:p.medals.length}));
+  if(lv!==null)rows=rows.filter(r=>r.c[lv]);
+  const seq=S.msort==='all'?[r=>r.all]:[];if(lv!==null)seq.push(r=>r.c[lv]);else if(S.msort!==''&&S.msort!=='all')seq.push(r=>r.c[+S.msort]);
+  seq.push(r=>r.c[3],r=>r.c[2],r=>r.c[1],r=>r.c[0]);
+  rows.sort((a,b)=>{for(const f of seq){const d=f(b)-f(a);if(d)return d}return a.p.pilot.localeCompare(b.p.pilot)});
+  const on=lv!==null?String(lv):S.msort===''?'3':S.msort,th=(k,t)=>`<th${k===on?' aria-sort="descending"':''}><button data-msort="${k}">${t}${k===on?' ↓':''}</button></th>`;
+  let h=rows.length?'<div class="scroll"><table class="mt"><thead><tr><th class="plain">#</th><th class="plain l">Pilot</th>'+th('3','Gold')+th('2','Silver')+th('1','Bronze')+th('0','Special')+th('all','All')+'</tr></thead><tbody>'+
+    rows.map((r,i)=>`<tr><td>${i+1}</td><td class="l">${who(r.p)}<div class="mrow">${[...r.p.medals].sort((a,b)=>b.level-a.level).filter(m=>lv===null||m.level===lv).map(m=>chip(m,46)).join('')}</div></td>${[3,2,1,0].map(l=>`<td>${r.c[l]||'–'}</td>`).join('')}<td><b>${r.all}</b></td></tr>`).join('')+'</tbody></table></div>'
+    :`<p class="note">${lv!==null?`Nobody holds a ${lv?LEVEL[lv].toLowerCase():'special'} medal right now. The first one is waiting.`:'No medals yet. The first one is waiting.'}</p>`;
+  if(rows.length)h+='<p class="note">Every medal is counted at its highest level. Gold is given again and again, so gold x5 counts as five.</p>';
+  h+='<h2>Who leads each medal</h2><div class="mcards">'+KINDS().filter(k=>lv===null||(lv===0)===!!k.once).map(k=>{const t=holders(k.id)[0],m=t&&t.m;return`<div class="mcard">${pic(k.id,k.once?0:lv||(m?m.level:1),72)}<div><strong>${esc(k.name)}</strong><span class="sub">${esc(k.what)}${k.once?'':': '+k.steps.map(num).join('\u00a0/\u00a0')}</span><br>${t?`<button class="lead" data-medal="${k.id}">${esc(t.p.pilot)} · ${num(t.n)}</button>`:`<button class="lead" data-medal="${k.id}">Nobody yet</button>`}</div></div>`}).join('')+'</div>';
+  main.innerHTML=h;
+}
+function pilotMedals(p){
+  if(!D.medals)return p.medals.length?'<ul class="medals">'+p.medals.map(m=>`<li>${esc(m)}</li>`).join('')+'</ul>':'<p class="note">None yet.</p>';
+  const c=p.count||{},ks=KINDS().filter(k=>c[k.id]);if(!ks.length)return'<p class="note">None yet.</p>';
+  ks.sort((a,b)=>{const f=k=>{const m=p.medals.find(m=>m.id===k.id);return m?m.level===0?3.5:m.level:-1};return f(b)-f(a)});
+  return'<div class="mcards">'+ks.map(k=>{const m=p.medals.find(m=>m.id===k.id),n=c[k.id],x=k.once?null:nextUp(k,n);
+    return`<div class="mcard"${m?'':' style="opacity:.72"'}>${m?pic(m.id,m.level,64):`<span style="filter:grayscale(1);opacity:.45;display:flex">${pic(k.id,1,64)}</span>`}<div><strong>${esc(k.name)}</strong><span class="sub">${m?esc(k.once?(m.times>1?'x'+m.times:'Earned'):levelName(m)):'Not yet'}</span>${x?`<div class="track"><i style="width:${n/x[0]*100}%"></i></div><span class="sub">${num(n)} of ${num(x[0])} for ${x[1].toLowerCase()}</span>`:''}</div></div>`}).join('')+'</div>';
+}
 function options(el,list,v,blank){el.innerHTML=(blank!=null?`<option value="">${blank}</option>`:'')+list.map(o=>`<option value="${esc(o[0])}"${o[0]===v?' selected':''}>${esc(o[1])}</option>`).join('')}
 function draw(){
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===S.tab));
   document.querySelectorAll('[data-for]').forEach(e=>e.hidden=!e.dataset.for.split(' ').includes(S.tab));
   if(S.period==='career'||!FULL)$('targetBox').hidden=true;
   if(S.period==='career'||!FULL||$('plane').options.length<2)$('planeBox').hidden=true;
-  $('period').parentNode.hidden=S.tab==='aces';
+  $('period').parentNode.hidden=S.tab==='aces'||S.tab==='medals';
+  if(D.medals)options($('medal'),KINDS().map(k=>[k.id,k.name]),S.medal,'All medals');$('level').value=S.level;[...$('level').options].forEach(o=>o.hidden=!!S.medal&&o.value!==''&&(o.value==='0')!==!!kind(S.medal).once);
   const names=D.pilots.map(p=>[p.pilot,p.pilot]).sort((a,b)=>a[1].localeCompare(b[1]));
   options($('period'),PERIODS(),S.period);options($('who'),names,S.who);[0,1,2].forEach(i=>options($('p'+i),names,S.cmp[i],i===2?'None':'Choose'));
   $('goCompare').disabled=S.ticked.length<2;$('goCompare').textContent=S.ticked.length>=2?`Compare ${S.ticked.length} pilots`:'Tick 2 or 3 to compare';
-  ({standings,pilot:pilotView,compare,aces})[S.tab]();
-  const q=new URLSearchParams({view:S.tab,period:S.period});if(S.plane)q.set('aircraft',S.plane);if(S.tab==='pilot')q.set('pilot',S.who);if(S.tab==='compare')S.cmp.filter(Boolean).forEach(n=>q.append('with',n));
+  ({standings,pilot:pilotView,compare,medals,aces})[S.tab]();
+  const q=new URLSearchParams({view:S.tab,period:S.period});if(S.plane)q.set('aircraft',S.plane);if(S.tab==='pilot')q.set('pilot',S.who);if(S.tab==='medals'){q.delete('period');if(S.medal)q.set('medal',S.medal);if(S.level!=='')q.set('level',S.level)}if(S.tab==='compare')S.cmp.filter(Boolean).forEach(n=>q.append('with',n));
   try{history.replaceState(null,'','#'+q)}catch(e){}
 }
 function start(){
   const q=new URLSearchParams(location.hash.slice(1)),v=q.get('view'),best=[...D.pilots].sort((a,b)=>b.score-a.score).map(p=>p.pilot);
   S.period=PERIODS().some(p=>p[0]===q.get('period'))?q.get('period'):PERIODS()[0][0];
-  if(['standings','pilot','compare','aces'].includes(v))S.tab=v;
+  if(['standings','pilot','compare','aces','medals'].includes(v))S.tab=v;
+  if(D.medals&&KINDS().some(k=>k.id===q.get('medal')))S.medal=q.get('medal');if(['0','1','2','3'].includes(q.get('level')))S.level=q.get('level');
   S.who=byName(q.get('pilot'))?q.get('pilot'):best[0]||'';
   const w=q.getAll('with').filter(byName).slice(0,3);S.cmp=(w.length>1?w:best.slice(0,2)).concat(['','','']).slice(0,3);
   const kinds=new Set(D.pilots.flatMap(p=>Object.values(p.days).flatMap(d=>Object.keys(d.t||{}))));
@@ -274,6 +332,8 @@ function start(){
 onhashchange=()=>{if(D)start()};
 $('tabs').onclick=e=>{const t=e.target.dataset.t;if(t){S.tab=t;draw()}};
 $('period').onchange=e=>{S.period=e.target.value;if(S.period==='career')S.target=$('target').value=S.plane=$('plane').value='';draw()};
+$('medal').onchange=e=>{S.medal=e.target.value;S.level='';draw()};
+$('level').onchange=e=>{S.level=e.target.value;draw()};
 $('side').onchange=e=>{S.side=e.target.value;draw()};
 $('target').onchange=e=>{S.target=e.target.value;S.sort=S.target?'kind':'points';S.dir=-1;draw()};
 $('plane').onchange=e=>{S.plane=e.target.value;draw()};
@@ -283,7 +343,9 @@ $('who').onchange=e=>{S.who=e.target.value;draw()};
 $('goCompare').onclick=()=>{S.cmp=S.ticked.concat(['','','']).slice(0,3);S.tab='compare';draw()};
 $('share').onclick=e=>{const b=e.target,url=SITE+'stats.html'+location.hash,done=t=>{b.textContent=t;setTimeout(()=>b.textContent='Copy link',1800)};
   navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(url).then(()=>done('Copied'),()=>prompt('Copy this link:',url)):prompt('Copy this link:',url)};
-main.addEventListener('click',e=>{const o=e.target.closest('[data-open]'),s=e.target.closest('[data-sort]');
+main.addEventListener('click',e=>{const o=e.target.closest('[data-open]'),s=e.target.closest('[data-sort]'),ms=e.target.closest('[data-msort]'),md=e.target.closest('[data-medal]');
+  if(ms){S.msort=ms.dataset.msort;S.level='';draw()}
+  if(md){S.medal=md.dataset.medal;S.level='';draw();scrollTo(0,0)}
   if(o){S.who=o.dataset.open;S.tab='pilot';draw()}
   if(s){const k=s.dataset.sort;S.dir=S.sort===k?-S.dir:-1;S.sort=k;draw()}});
 main.addEventListener('change',e=>{const n=e.target.dataset.tick;if(n==null)return;S.ticked=e.target.checked?S.ticked.concat(n).slice(-3):S.ticked.filter(x=>x!==n);draw()});
