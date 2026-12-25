@@ -5,21 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pilot Records - The Invasion of the Ace's</title>
 <meta name="description" content="Pilot statistics from WWII: The Invasion of the Ace's, a DCS World campaign by Space Ace Gaming.">
+<link rel="icon" href="avatar.png">
 <style>
-:root{--ink:#16140f;--soft:#5a5246;--paper:#e8e2d4;--card:#f1ece0;--line:#b3a98f;--c1:#008a6e;--c2:#c26a00;--c3:#7a4fa3;--head:"Arial Black",Impact,"Helvetica Neue",sans-serif;--ui:Arial,"Helvetica Neue",sans-serif}
+@font-face{font-family:Serif4;src:url(assets/serif.woff) format("woff");font-weight:200 900;font-display:swap}
+@font-face{font-family:AntonW;src:url(assets/anton.woff) format("woff");font-display:swap}
+@font-face{font-family:CaladeaW;src:url(assets/caladea.woff) format("woff");font-weight:700;font-display:swap}
+:root{--ink:#1c1816;--soft:#51483a;--red:#861a18;--olive:#303220;--paper:#dacfb7;--light:#f0e8d2;--card:#efe6d1;--line:#a3967c;--c1:#008a6e;--c2:#c26a00;--c3:#7a4fa3;--head:CaladeaW,Georgia,serif;--ui:Serif4,Georgia,serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.4 Georgia,"Times New Roman",serif}
-.wrap{max-width:1080px;margin:0 auto;padding:18px 16px 40px}
-.mast{background:var(--ink);color:var(--paper);text-align:center;padding:14px 10px 12px}
-.mast h1{margin:0;font:900 clamp(28px,6.4vw,58px)/1 var(--head)}
-.mast p{margin:6px 0 0;font-style:italic;font-size:clamp(13px,2.4vw,18px)}
-.tabs{display:flex;flex-wrap:wrap;border-bottom:3px solid var(--ink);margin-top:12px;gap:2px}
-button,select,input{font:15px var(--ui);color:var(--ink)}
-.tabs button{border:0;background:none;padding:12px 16px;font-weight:bold;cursor:pointer;min-height:44px}
-.tabs button:hover{background:#dbd3c0}
-.tabs button[aria-selected=true]{background:var(--ink);color:var(--paper)}
+body{margin:0;background:#2e3022 url(assets/canvas.jpg);color:var(--ink);font:17px/1.4 Serif4,Georgia,serif}
+.wrap{max-width:1180px;margin:0 auto;padding:14px 14px 40px}
+.head{position:relative;margin:0}
+.head img{display:block;width:100%;height:auto}
+.head h1{position:absolute;left:29%;right:13%;top:59%;margin:0;text-align:center;font:600 clamp(20px,3vw,36px)/1.1 Serif4,Georgia,serif}
+nav.top{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+nav.top a{background:var(--olive);color:var(--light);border:3px solid var(--ink);padding:9px 18px;font:20px/1.2 AntonW,Impact,sans-serif;letter-spacing:.03em;text-decoration:none;text-transform:uppercase}
+nav.top a:hover,nav.top a[aria-current]{background:var(--light);color:var(--ink)}
+nav.top a.join{background:var(--red);margin-left:auto}
+nav.top a.join:hover{background:var(--light);color:var(--red)}
+.sheet{background:var(--paper) url(assets/paper.jpg);border:4px solid var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.45)}
+.body{padding:0 16px 18px}
+.tabs{display:flex;flex-wrap:wrap;background:var(--olive);gap:0}
+button,select,input{font:16px var(--ui);color:var(--ink)}
+.tabs button{border:0;background:none;padding:11px 20px;font:21px AntonW,Impact,sans-serif;letter-spacing:.03em;color:var(--light);text-transform:uppercase;cursor:pointer;min-height:44px}
+.tabs button:hover{background:#484a34}
+.tabs button[aria-selected=true]{background:var(--red);color:var(--light)}
 .filters{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;padding:14px 0}
-.filters label{display:grid;gap:4px;font:bold 13px var(--ui);color:var(--soft)}
+.filters label{display:grid;gap:4px;font:600 15px var(--ui);color:var(--soft)}
 select,input{height:44px;padding:0 10px;border:1px solid var(--soft);background:var(--card);border-radius:3px;max-width:100%}
 input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink);vertical-align:middle}
 :focus-visible{outline:3px solid var(--c2);outline-offset:2px}
@@ -28,27 +39,27 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink);vertical-ali
 table{border-collapse:collapse;width:100%;font-size:16px}
 th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
 tbody tr:last-child td{border-bottom:0}
-th{font:bold 13px var(--ui);padding:0;border-bottom:2px solid var(--ink)}
+th{font:700 15px var(--ui);padding:0;border-bottom:2px solid var(--ink)}
 th button{border:0;background:none;font:inherit;padding:10px;min-height:44px;width:100%;text-align:inherit;cursor:pointer}
 th.plain{padding:10px}
 th[aria-sort] button{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
 .l{text-align:left}
-tbody tr:hover{background:#e6dfcd}
-.name{border:0;background:none;padding:6px 0;font:bold 17px Georgia,serif;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+tbody tr:hover{background:#e3d8bd}
+.name{border:0;background:none;padding:6px 0;font:700 18px var(--ui);text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 .sub{color:var(--soft);font-size:14px}
-.go{background:var(--ink);color:var(--paper);border:0;border-radius:3px;padding:0 18px;min-height:44px;font-weight:bold;cursor:pointer}
-.go[disabled]{background:#8b8373;cursor:default}
-.bar{height:6px;background:var(--ink);border-radius:0 3px 3px 0}
+.go{background:var(--red);color:var(--light);border:0;border-radius:3px;padding:0 18px;min-height:44px;font-weight:bold;cursor:pointer}
+.go[disabled]{background:#6f675a;cursor:default}
+.bar{height:6px;background:var(--red);border-radius:0 3px 3px 0}
 .grid{display:grid;gap:22px}
 @media(min-width:800px){.two{grid-template-columns:1fr 1fr}}
-h2{font:900 24px/1.15 var(--head);margin:22px 0 4px;overflow-wrap:anywhere}
-h3{font:bold 17px var(--ui);margin:18px 0 8px}
+h2{font:700 32px/1.15 var(--head);color:var(--red);margin:22px 0 4px;overflow-wrap:anywhere}
+h3{font:700 19px var(--ui);margin:18px 0 8px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));border:1px solid var(--line);background:var(--card);margin:12px 0}
 .tile{padding:12px 14px}
-.tile b{display:block;font:bold 28px/1.1 var(--ui)}
+.tile b{display:block;font:700 30px/1.1 var(--head)}
 .tile span{color:var(--soft);font-size:15px}
 .track{height:12px;background:#d3cab5;border-radius:0 4px 4px 0;overflow:hidden}
-.track i{display:block;height:100%;background:var(--ink)}
+.track i{display:block;height:100%;background:var(--red)}
 ul.medals{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
 ul.medals li{border:1px solid var(--soft);background:var(--card);padding:6px 10px}
 .hb{display:grid;grid-template-columns:minmax(90px,150px) 1fr 44px;gap:10px;align-items:center;padding:4px 0}
@@ -63,18 +74,23 @@ ul.medals li{border:1px solid var(--soft);background:var(--card);padding:6px 10p
 @media(max-width:560px){.tabs button{padding:12px 9px}.filters{display:grid;grid-template-columns:1fr 1fr}.filters select,.filters input{width:100%}.filters label{min-width:0}.cmp{grid-template-columns:1fr;gap:4px}}
 .chart{position:relative;background:var(--card);border:1px solid var(--line);padding:8px}
 .chart svg{display:block;width:100%;height:auto}
-.chart text{font:13px Arial,sans-serif;fill:var(--soft)}
+.chart text{font:14px Serif4,Georgia,serif;fill:var(--soft)}
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--paper);padding:8px 10px;font:14px/1.4 var(--ui);border-radius:3px;top:12px;white-space:nowrap}
-footer{margin-top:30px;border-top:3px solid var(--ink);padding-top:8px;font-size:14px;color:var(--soft)}
+footer{margin-top:20px;font-size:16px;text-align:center;color:var(--light)}
 [hidden]{display:none!important}
+:focus-visible{outline:3px solid #b8860b;outline-offset:2px}
+@media(max-width:700px){.wrap{padding:8px 8px 30px}.head h1{left:8%;right:8%;top:77%;font-size:clamp(18px,5.6vw,34px)}nav.top a{flex:1 1 auto;text-align:center;font-size:18px;padding:10px}nav.top a.join{margin-left:0}.tabs button{flex:1 1 auto;padding:11px 8px;font-size:18px}.body{padding:0 10px 14px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="mast"><h1>PILOT RECORDS</h1><p>WWII: The Invasion of the Ace&rsquo;s</p></header>
+  <header class="head"><picture><source media="(max-width:700px)" srcset="assets/head-phone.webp" width="1056" height="736"><img src="assets/head.webp" width="2145" height="456" alt="WWII: The Invasion of the Ace&rsquo;s, by Space Ace Gaming"></picture><h1>Pilot Records</h1></header>
+  <nav class="top"><a href="./">Front Page</a><a href="stats.html" aria-current="page">Pilot Records</a><a class="join" href="https://discord.gg/WuKMFaGyFk">Join us on Discord</a></nav>
+  <div class="sheet">
   <nav class="tabs" role="tablist" id="tabs">
     <button role="tab" data-t="standings">Standings</button><button role="tab" data-t="pilot">Pilot</button><button role="tab" data-t="compare">Compare</button><button role="tab" data-t="aces">Ace Hunter</button>
   </nav>
+  <div class="body">
   <div class="filters" id="filters">
     <label>Period<select id="period"></select></label>
     <label data-for="standings aces">Side<select id="side"><option value="">Both sides</option><option value="blue">Allied</option><option value="red">Axis</option></select></label>
@@ -87,6 +103,7 @@ footer{margin-top:30px;border-top:3px solid var(--ink);padding-top:8px;font-size
     <button class="go" data-for="pilot compare" id="share">Copy link</button>
   </div>
   <main id="main"><p class="note">Loading the records&hellip;</p></main>
+  </div></div>
   <footer id="foot"></footer>
 </div>
 <script>
@@ -210,7 +227,7 @@ function chart(ps,name,line){
   days.forEach((d,i)=>{if(i%every===0)g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${short(d)}</text>`});
   g+='<line id="cross" y1="'+T+'" y2="'+(H-B)+'" stroke="#5a5246" visibility="hidden"/>';
   if(line)val.forEach((v,k)=>{if(!v)return;g+=`<polyline fill="none" stroke-width="2.5" stroke-linejoin="round" style="stroke:${COL[k]}" points="${v.map((n,i)=>x(i)+','+y(n)).join(' ')}"/>`+`<circle cx="${x(v.length-1)}" cy="${y(v[v.length-1])}" r="5" style="fill:${COL[k]};stroke:var(--card);stroke-width:2"/>`});
-  else val[0].forEach((n,i)=>{const w=Math.min(36,bw-4),a=y(Math.max(0,n)),h=Math.abs(y(n)-y(0));if(n)g+=`<rect x="${x(i)-w/2}" y="${a}" width="${w}" height="${h}" rx="3" fill="#16140f"/>`});
+  else val[0].forEach((n,i)=>{const w=Math.min(36,bw-4),a=y(Math.max(0,n)),h=Math.abs(y(n)-y(0));if(n)g+=`<rect x="${x(i)-w/2}" y="${a}" width="${w}" height="${h}" rx="3" fill="#861a18"/>`});
   const box=$('chart');box.innerHTML=`<h3>${name}</h3><div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${name}">${g}</svg><div class="tip" hidden></div></div>`;
   const c=box.querySelector('.chart'),svg=c.querySelector('svg'),tip=c.querySelector('.tip'),cr=c.querySelector('#cross');
   c.onpointermove=e=>{const r=svg.getBoundingClientRect(),i=Math.max(0,Math.min(days.length-1,Math.floor(((e.clientX-r.left)/r.width*W-L)/bw)));
@@ -254,6 +271,7 @@ function start(){
   $('foot').textContent=(D.updated?'Records updated '+new Date(D.updated*1000).toLocaleString([], {dateStyle:'medium',timeStyle:'short'})+'. ':'')+'A Space Ace Gaming production.';
   draw();
 }
+onhashchange=()=>{if(D)start()};
 $('tabs').onclick=e=>{const t=e.target.dataset.t;if(t){S.tab=t;draw()}};
 $('period').onchange=e=>{S.period=e.target.value;if(S.period==='career')S.target=$('target').value=S.plane=$('plane').value='';draw()};
 $('side').onchange=e=>{S.side=e.target.value;draw()};
