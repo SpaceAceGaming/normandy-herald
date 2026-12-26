@@ -54,6 +54,9 @@ footer{color:var(--light);text-align:center;margin-top:20px;font-size:16px}
 footer{line-height:1.7}small{opacity:.8}footer a{color:var(--light)}
 @media(max-width:859px){.side{display:contents}.last{order:9}}
 @media(max-width:700px){body{font-size:17px}.wrap{padding:8px 8px 30px}.head h1{left:8%;right:8%;top:77%;font-size:clamp(18px,5.6vw,34px)}nav a{flex:1 1 auto;text-align:center;font-size:18px;padding:10px}nav a.join{margin-left:0}}
+.social{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin:24px 0 0;color:var(--light);font:20px/1.2 AntonW,Impact,sans-serif;letter-spacing:.03em;text-transform:uppercase}.social span{margin-right:6px}
+.so{color:#fff;border:3px solid var(--ink);padding:10px 22px;text-decoration:none}.so[hidden]{display:none}.so.d{background:#4650c4}.so.y{background:#b3150f}.so.f{background:#1459b8}.so:hover{background:var(--light);color:var(--ink)}
+@media(max-width:480px){.social span{flex:1 1 100%;text-align:center;margin:0}.so{flex:1 1 auto;text-align:center;padding:10px}}
 </style>
 </head>
 <body>
@@ -71,7 +74,7 @@ footer{line-height:1.7}small{opacity:.8}footer a{color:var(--light)}
       <section class="box"><h2>Newsreel</h2><div id="shorts"><p class="muted">The daily newsreel appears here.</p></div></section>
     </div>
   </div>
-  <footer><a href="./">Home</a> &middot; <a href="herald.html">The Herald</a> &middot; <a href="stats.html">Pilot Records</a> &middot; <a href="notes.html">Pilot Notes</a> &middot; <a href="https://www.youtube.com/@SpaceAceGaming">YouTube</a> &middot; <a href="https://discord.gg/WuKMFaGyFk">Discord</a><br>WWII: The Invasion of the Ace&rsquo;s on DCS World, Normandy 2.0. A Space Ace Gaming production.<br><small>A fan campaign. Not made or endorsed by Eagle Dynamics.</small></footer>
+  <div class="social"><span>Follow the war</span><a class="so d" href="https://discord.gg/WuKMFaGyFk">Discord</a><a class="so y" href="https://www.youtube.com/@SpaceAceGaming">YouTube</a><a class="so f" href="https://www.facebook.com/1593485253837225">Facebook</a></div><footer><a href="./">Home</a> &middot; <a href="herald.html">The Herald</a> &middot; <a href="stats.html">Pilot Records</a> &middot; <a href="notes.html">Pilot Notes</a> &middot; <a href="https://www.youtube.com/@SpaceAceGaming">YouTube</a> &middot; <a href="https://discord.gg/WuKMFaGyFk">Discord</a><br>WWII: The Invasion of the Ace&rsquo;s on DCS World, Normandy 2.0. A Space Ace Gaming production.<br><small>A fan campaign. Not made or endorsed by Eagle Dynamics.</small></footer>
 </div>
 <script>
   'use strict';
