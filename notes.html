@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pilot Notes | WWII: The Invasion of the Ace&#39;s</title>
+<meta name="description" content="Everything a pilot needs: how to join, how the war works, targets, aces, medals and the radio menu.">
+<meta property="og:title" content="Pilot Notes | WWII: The Invasion of the Ace&#39;s"><meta property="og:description" content="Everything a pilot needs: how to join, how the war works, targets, aces, medals and the radio menu."><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.png">
+<style>
+@font-face{font-family:Serif4;src:url(assets/serif.woff) format("woff");font-weight:200 900;font-display:swap}
+@font-face{font-family:AntonW;src:url(assets/anton.woff) format("woff");font-display:swap}
+@font-face{font-family:CaladeaW;src:url(assets/caladea.woff) format("woff");font-weight:700;font-display:swap}
+
+:root{--ink:#1c1816;--soft:#51483a;--red:#861a18;--olive:#303220;--paper:#dacfb7;--light:#f0e8d2;--line:#a3967c}
+*{box-sizing:border-box}
+body{margin:0;background:url(assets/shade.webp),#2e3022 url(assets/weave.webp);color:var(--ink);font:18px/1.45 Serif4,Georgia,serif}
+.wrap{max-width:1180px;margin:0 auto;padding:14px 14px 40px}
+.head{position:relative;margin:0}
+.head img{display:block;width:100%;height:auto}
+.head h1{position:absolute;left:29%;right:13%;top:59%;margin:0;text-align:center;font:600 clamp(20px,3vw,36px)/1.1 Serif4,Georgia,serif}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+nav a{background:var(--olive);color:var(--light);border:3px solid var(--ink);padding:9px 18px;font:20px/1.2 AntonW,Impact,sans-serif;letter-spacing:.03em;text-decoration:none;text-transform:uppercase}
+nav a:hover,nav a[aria-current]{background:var(--light);color:var(--ink)}
+nav a.join{background:var(--red);margin-left:auto}
+nav a.join:hover{background:var(--light);color:var(--red)}
+:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
+.box{background:var(--paper) url(assets/paper.jpg);border:4px solid var(--ink);padding:14px 16px 16px;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+.grid{display:grid;gap:18px}
+.side{display:grid;gap:18px;align-content:start}
+@media(min-width:860px){.grid{grid-template-columns:1.45fr 1fr}}
+h2{margin:-14px -16px 12px;padding:8px 14px 9px;background:var(--olive);color:var(--light);font:400 25px/1.2 AntonW,Impact,sans-serif;letter-spacing:.03em;text-transform:uppercase;text-align:center}
+h2.red{background:var(--red)}
+.when{text-align:center;font-weight:600;margin:0 0 10px}
+.pic{display:block;width:100%;height:auto;border:2px solid var(--ink)}
+table{width:100%;border-collapse:collapse}
+td{padding:8px 4px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+td.n{width:34px;font:700 21px CaladeaW,Georgia,serif;color:var(--red)}
+td.p{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+td a{color:var(--ink);font-weight:600;text-decoration-color:var(--line);text-underline-offset:3px}
+.more{margin:10px 0 0;text-align:center}.more a{color:var(--red);font-weight:700}
+.back{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:16px}
+.back a{color:var(--ink);text-decoration:none;font-size:15px;line-height:1.3}
+.back a:hover b{text-decoration:underline}
+.back img{width:100%;display:block;border:2px solid var(--ink);margin-bottom:6px;aspect-ratio:9/16;object-fit:cover;object-position:top}
+.back b{text-transform:uppercase}
+video{width:100%;display:block;border:2px solid var(--ink);background:#000}
+.more button{background:var(--olive);color:var(--light);border:3px solid var(--ink);padding:8px 18px;font:19px/1.2 AntonW,Impact,sans-serif;letter-spacing:.03em;text-transform:uppercase;cursor:pointer}
+.more button:hover{background:var(--red)}
+[hidden]{display:none!important}
+.muted{color:var(--soft);font-style:italic;margin:4px 0}
+footer{color:var(--light);text-align:center;margin-top:20px;font-size:16px}
+footer a{color:var(--light)}
+@media(max-width:859px){.side{display:contents}.last{order:9}}
+@media(max-width:700px){body{font-size:17px}.wrap{padding:8px 8px 30px}.head h1{left:8%;right:8%;top:77%;font-size:clamp(18px,5.6vw,34px)}nav a{flex:1 1 auto;text-align:center;font-size:18px;padding:10px}nav a.join{margin-left:0}}
+main{display:grid;gap:18px}ol{list-style:none;margin:0;padding:0}
+.btn{display:inline-block;background:var(--olive);color:var(--light);border:3px solid var(--ink);padding:10px 22px;font:21px/1.2 AntonW,Impact,sans-serif;letter-spacing:.03em;text-transform:uppercase;text-decoration:none}.btn.red{background:var(--red)}.btn:hover{background:var(--light);color:var(--ink)}
+.mid0,.top2{text-align:center;margin:0 0 14px}
+.toc{columns:4 220px;column-gap:26px}.toc li{break-inside:avoid}.toc a{display:block;padding:7px 2px;border-bottom:1px solid var(--line);color:var(--ink);font-weight:600;text-decoration:none}.toc a:hover{color:var(--red);text-decoration:underline}
+.pages{display:grid;gap:20px;grid-template-columns:repeat(2,1fr)}figure{margin:0;scroll-margin-top:10px}figure img{display:block;width:100%;height:auto;box-shadow:0 4px 14px rgba(0,0,0,.5)}figcaption{color:var(--light);text-align:center;font-weight:600;padding:7px 0 0}
+footer{line-height:1.7}small{opacity:.8}
+@media(max-width:760px){.pages{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="head"><picture><source media="(max-width:700px)" srcset="assets/head-phone.webp" width="1056" height="736"><img src="assets/head.webp" width="2145" height="456" alt="WWII: The Invasion of the Ace&rsquo;s, by Space Ace Gaming"></picture><h1>Pilot Notes</h1></header>
+  <nav aria-label="Main"><a href="./">Home</a><a href="herald.html">The Herald</a><a href="stats.html">Pilot Records</a><a href="notes.html" aria-current="page">Pilot Notes</a><a href="./#campaigns">Campaigns</a><a href="./#join">How to Join</a><a class="join" href="https://discord.gg/WuKMFaGyFk">Discord</a></nav>
+  <main>
+  <section class="box"><h2>Everything a Pilot Needs</h2><p class="mid0">The same pages as on your kneeboard, and a few more. Click a page to see it full size, or take the whole set with you.</p><p class="mid0"><a class="btn red" href="notes/Pilot-Notes.pdf" download>Download the PDF (9 MB)</a></p>
+  <ol class="toc"><li><a href="#p1">Campaigns I to V</a></li><li><a href="#p2">Campaigns VI to IX</a></li><li><a href="#p3">The Situation</a></li><li><a href="#p4">How to Join</a></li><li><a href="#p5">Start Here</a></li><li><a href="#p6">Radio Menu</a></li><li><a href="#p7">The War</a></li><li><a href="#p8">HQs and Bombers</a></li><li><a href="#p9">Tasks and Pilot Career</a></li><li><a href="#p10">The Hunt</a></li><li><a href="#p11">Medals</a></li><li><a href="#p12">Medals to Earn</a></li><li><a href="#p13">Taking an Airfield</a></li><li><a href="#p14">No Man&rsquo;s Land</a></li><li><a href="#p15">Allied Airfield Targets</a></li><li><a href="#p16">Axis Airfield Targets</a></li><li><a href="#p17">Supply Depots</a></li><li><a href="#p18">High Value Targets</a></li><li><a href="#p19">The Allied Aces</a></li><li><a href="#p20">The Axis Aces</a></li><li><a href="#p21">Points and Good to Know</a></li><li><a href="#p22">Aircraft Roster</a></li><li><a href="#p23">The Normandy Herald</a></li></ol></section>
+  <section class="pages"><figure id="p1"><a href="notes/000a_Campaigns.webp"><img loading="eager" src="notes/000a_Campaigns.webp" width="1080" height="1920" alt="Pilot Notes page: Campaigns I to V"></a><figcaption>Campaigns I to V</figcaption></figure><figure id="p2"><a href="notes/000b_Campaigns.webp"><img loading="eager" src="notes/000b_Campaigns.webp" width="1080" height="1920" alt="Pilot Notes page: Campaigns VI to IX"></a><figcaption>Campaigns VI to IX</figcaption></figure><figure id="p3"><a href="notes/01_The_Situation.webp"><img loading="lazy" src="notes/01_The_Situation.webp" width="1080" height="1920" alt="Pilot Notes page: The Situation"></a><figcaption>The Situation</figcaption></figure><figure id="p4"><a href="notes/000c_How_to_Join.webp"><img loading="lazy" src="notes/000c_How_to_Join.webp" width="1080" height="1920" alt="Pilot Notes page: How to Join"></a><figcaption>How to Join</figcaption></figure><figure id="p5"><a href="notes/00_Start_Here.webp"><img loading="lazy" src="notes/00_Start_Here.webp" width="1080" height="1920" alt="Pilot Notes page: Start Here"></a><figcaption>Start Here</figcaption></figure><figure id="p6"><a href="notes/00b_Radio_Menu.webp"><img loading="lazy" src="notes/00b_Radio_Menu.webp" width="1080" height="1920" alt="Pilot Notes page: Radio Menu"></a><figcaption>Radio Menu</figcaption></figure><figure id="p7"><a href="notes/02_The_War.webp"><img loading="lazy" src="notes/02_The_War.webp" width="1080" height="1920" alt="Pilot Notes page: The War"></a><figcaption>The War</figcaption></figure><figure id="p8"><a href="notes/02b_HQs_and_Bombers.webp"><img loading="lazy" src="notes/02b_HQs_and_Bombers.webp" width="1080" height="1920" alt="Pilot Notes page: HQs and Bombers"></a><figcaption>HQs and Bombers</figcaption></figure><figure id="p9"><a href="notes/03_Tasks_and_Pilot_Career.webp"><img loading="lazy" src="notes/03_Tasks_and_Pilot_Career.webp" width="1080" height="1920" alt="Pilot Notes page: Tasks and Pilot Career"></a><figcaption>Tasks and Pilot Career</figcaption></figure><figure id="p10"><a href="notes/03b_The_Hunt.webp"><img loading="lazy" src="notes/03b_The_Hunt.webp" width="1080" height="1920" alt="Pilot Notes page: The Hunt"></a><figcaption>The Hunt</figcaption></figure><figure id="p11"><a href="notes/03c_Medals.webp"><img loading="lazy" src="notes/03c_Medals.webp" width="1080" height="1920" alt="Pilot Notes page: Medals"></a><figcaption>Medals</figcaption></figure><figure id="p12"><a href="notes/03d_Medals_to_Earn.webp"><img loading="lazy" src="notes/03d_Medals_to_Earn.webp" width="1080" height="1920" alt="Pilot Notes page: Medals to Earn"></a><figcaption>Medals to Earn</figcaption></figure><figure id="p13"><a href="notes/04_Taking_an_Airfield.webp"><img loading="lazy" src="notes/04_Taking_an_Airfield.webp" width="1080" height="1920" alt="Pilot Notes page: Taking an Airfield"></a><figcaption>Taking an Airfield</figcaption></figure><figure id="p14"><a href="notes/04b_No_Mans_Land.webp"><img loading="lazy" src="notes/04b_No_Mans_Land.webp" width="1080" height="1920" alt="Pilot Notes page: No Man&rsquo;s Land"></a><figcaption>No Man&rsquo;s Land</figcaption></figure><figure id="p15"><a href="notes/05_Allied_Airfield_Targets.webp"><img loading="lazy" src="notes/05_Allied_Airfield_Targets.webp" width="1080" height="1920" alt="Pilot Notes page: Allied Airfield Targets"></a><figcaption>Allied Airfield Targets</figcaption></figure><figure id="p16"><a href="notes/06_Axis_Airfield_Targets.webp"><img loading="lazy" src="notes/06_Axis_Airfield_Targets.webp" width="1080" height="1920" alt="Pilot Notes page: Axis Airfield Targets"></a><figcaption>Axis Airfield Targets</figcaption></figure><figure id="p17"><a href="notes/07_Supply_Depots.webp"><img loading="lazy" src="notes/07_Supply_Depots.webp" width="1080" height="1920" alt="Pilot Notes page: Supply Depots"></a><figcaption>Supply Depots</figcaption></figure><figure id="p18"><a href="notes/08_High_Value_Targets.webp"><img loading="lazy" src="notes/08_High_Value_Targets.webp" width="1080" height="1920" alt="Pilot Notes page: High Value Targets"></a><figcaption>High Value Targets</figcaption></figure><figure id="p19"><a href="notes/08b_Allied_Aces.webp"><img loading="lazy" src="notes/08b_Allied_Aces.webp" width="1080" height="1920" alt="Pilot Notes page: The Allied Aces"></a><figcaption>The Allied Aces</figcaption></figure><figure id="p20"><a href="notes/08c_Axis_Aces.webp"><img loading="lazy" src="notes/08c_Axis_Aces.webp" width="1080" height="1920" alt="Pilot Notes page: The Axis Aces"></a><figcaption>The Axis Aces</figcaption></figure><figure id="p21"><a href="notes/09_Points_and_Good_to_Know.webp"><img loading="lazy" src="notes/09_Points_and_Good_to_Know.webp" width="1080" height="1920" alt="Pilot Notes page: Points and Good to Know"></a><figcaption>Points and Good to Know</figcaption></figure><figure id="p22"><a href="notes/10_Aircraft_Roster.webp"><img loading="lazy" src="notes/10_Aircraft_Roster.webp" width="1080" height="1920" alt="Pilot Notes page: Aircraft Roster"></a><figcaption>Aircraft Roster</figcaption></figure><figure id="p23"><a href="notes/11_The_Herald.webp"><img loading="lazy" src="notes/11_The_Herald.webp" width="1080" height="1920" alt="Pilot Notes page: The Normandy Herald"></a><figcaption>The Normandy Herald</figcaption></figure></section>
+  <p class="top2"><a class="btn" href="#top">Back to the list</a></p>
+  </main>
+  <footer><a href="./">Home</a> &middot; <a href="herald.html">The Herald</a> &middot; <a href="stats.html">Pilot Records</a> &middot; <a href="notes.html">Pilot Notes</a> &middot; <a href="https://www.youtube.com/@SpaceAceGaming">YouTube</a> &middot; <a href="https://discord.gg/WuKMFaGyFk">Discord</a><br>WWII: The Invasion of the Ace&rsquo;s on DCS World, Normandy 2.0. A Space Ace Gaming production.<br><small>A fan campaign. Not made or endorsed by Eagle Dynamics.</small></footer>
+</div>
+</body>
+</html>
