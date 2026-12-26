@@ -97,7 +97,7 @@ footer{margin-top:20px;font-size:16px;text-align:center;color:var(--light)}
 <body>
 <div class="wrap">
   <header class="head"><picture><source media="(max-width:700px)" srcset="assets/head-phone.webp" width="1056" height="736"><img src="assets/head.webp" width="2145" height="456" alt="WWII: The Invasion of the Ace&rsquo;s, by Space Ace Gaming"></picture><h1>Pilot Records</h1></header>
-  <nav class="top"><a href="./">Front Page</a><a href="stats.html" aria-current="page">Pilot Records</a><a class="join" href="https://discord.gg/WuKMFaGyFk">Join us on Discord</a></nav>
+  <nav class="top" aria-label="Main"><a href="./">Home</a><a href="herald.html">The Herald</a><a href="stats.html" aria-current="page">Pilot Records</a><a href="notes.html">Pilot Notes</a><a href="./#campaigns">Campaigns</a><a href="./#join">How to Join</a><a class="join" href="https://discord.gg/WuKMFaGyFk">Discord</a></nav>
   <div class="sheet">
   <nav class="tabs" role="tablist" id="tabs">
     <button role="tab" data-t="standings">Standings</button><button role="tab" data-t="pilot">Pilot</button><button role="tab" data-t="compare">Compare</button><button role="tab" data-t="medals">Medals</button><button role="tab" data-t="aces">Ace Hunter</button>
@@ -122,8 +122,7 @@ footer{margin-top:20px;font-size:16px;text-align:center;color:var(--light)}
 </div>
 <script>
 'use strict';
-const SITE='https://spaceacegaming.github.io/normandy-herald/';
-const BASE=location.hostname==='spaceacegaming.github.io'?'':SITE;
+const BASE='';          // the data files lie next to this page, whatever the address is
 const $=id=>document.getElementById(id), main=$('main');
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const num=n=>typeof n==='number'?(Number.isInteger(n)?n.toLocaleString('en-US'):n.toFixed(1)):'–';
@@ -341,7 +340,7 @@ $('find').oninput=e=>{S.find=e.target.value;draw()};
 $('who').onchange=e=>{S.who=e.target.value;draw()};
 [0,1,2].forEach(i=>$('p'+i).onchange=e=>{const v=e.target.value;S.cmp=S.cmp.map((n,k)=>k===i?v:n===v?'':n);draw()});
 $('goCompare').onclick=()=>{S.cmp=S.ticked.concat(['','','']).slice(0,3);S.tab='compare';draw()};
-$('share').onclick=e=>{const b=e.target,url=SITE+'stats.html'+location.hash,done=t=>{b.textContent=t;setTimeout(()=>b.textContent='Copy link',1800)};
+$('share').onclick=e=>{const b=e.target,url=location.href,done=t=>{b.textContent=t;setTimeout(()=>b.textContent='Copy link',1800)};
   navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(url).then(()=>done('Copied'),()=>prompt('Copy this link:',url)):prompt('Copy this link:',url)};
 main.addEventListener('click',e=>{const o=e.target.closest('[data-open]'),s=e.target.closest('[data-sort]'),ms=e.target.closest('[data-msort]'),md=e.target.closest('[data-medal]');
   if(ms){S.msort=ms.dataset.msort;S.level='';draw()}
