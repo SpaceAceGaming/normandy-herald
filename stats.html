@@ -92,6 +92,9 @@ footer{margin-top:20px;font-size:16px;text-align:center;color:var(--light)}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid #b8860b;outline-offset:2px}
 @media(max-width:700px){.wrap{padding:8px 8px 30px}.head h1{left:8%;right:8%;top:77%;font-size:clamp(18px,5.6vw,34px)}nav.top a{flex:1 1 auto;text-align:center;font-size:18px;padding:10px}nav.top a.join{margin-left:0}.tabs button{flex:1 1 auto;padding:11px 8px;font-size:18px}.body{padding:0 10px 14px}}
+.social{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin:24px 0 0;color:var(--light);font:20px/1.2 AntonW,Impact,sans-serif;letter-spacing:.03em;text-transform:uppercase}.social span{margin-right:6px}
+.so{color:#fff;border:3px solid var(--ink);padding:10px 22px;text-decoration:none}.so[hidden]{display:none}.so.d{background:#4650c4}.so.y{background:#b3150f}.so.f{background:#1459b8}.so:hover{background:var(--light);color:var(--ink)}
+@media(max-width:480px){.social span{flex:1 1 100%;text-align:center;margin:0}.so{flex:1 1 auto;text-align:center;padding:10px}}
 </style>
 </head>
 <body>
@@ -118,7 +121,7 @@ footer{margin-top:20px;font-size:16px;text-align:center;color:var(--light)}
   </div>
   <main id="main"><p class="note">Loading the records&hellip;</p></main>
   </div></div>
-  <footer id="foot"></footer>
+  <div class="social"><span>Follow the war</span><a class="so d" href="https://discord.gg/WuKMFaGyFk">Discord</a><a class="so y" href="https://www.youtube.com/@SpaceAceGaming">YouTube</a><a class="so f" href="https://www.facebook.com/1593485253837225">Facebook</a></div><footer id="foot"></footer>
 </div>
 <script>
 'use strict';
