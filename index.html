@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Normandy Herald</title>
-<meta name="description" content="Front line news from WWII: The Invasion of the Ace's, a DCS World campaign by Space Ace Gaming.">
-<meta property="og:title" content="The Normandy Herald"><meta property="og:description" content="Front line news from WWII: The Invasion of the Ace's, a DCS World campaign by Space Ace Gaming.">
-<link rel="icon" href="avatar.png">
+<title>WWII: The Invasion of the Ace&#39;s | DCS World campaign</title>
+<meta name="description" content="A WWII multiplayer campaign for DCS World by Space Ace Gaming. A moving front, real aces, medals, and a daily newspaper about your war.">
+<meta property="og:title" content="WWII: The Invasion of the Ace&#39;s | DCS World campaign"><meta property="og:description" content="A WWII multiplayer campaign for DCS World by Space Ace Gaming. A moving front, real aces, medals, and a daily newspaper about your war."><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.png">
 <style>
 @font-face{font-family:Serif4;src:url(assets/serif.woff) format("woff");font-weight:200 900;font-display:swap}
 @font-face{font-family:AntonW;src:url(assets/anton.woff) format("woff");font-display:swap}
@@ -54,62 +54,79 @@ footer{color:var(--light);text-align:center;margin-top:20px;font-size:16px}
 footer a{color:var(--light)}
 @media(max-width:859px){.side{display:contents}.last{order:9}}
 @media(max-width:700px){body{font-size:17px}.wrap{padding:8px 8px 30px}.head h1{left:8%;right:8%;top:77%;font-size:clamp(18px,5.6vw,34px)}nav a{flex:1 1 auto;text-align:center;font-size:18px;padding:10px}nav a.join{margin-left:0}}
+main{display:grid;gap:18px}
+h3{margin:0 0 3px;font:700 21px/1.2 CaladeaW,Georgia,serif;color:var(--red)}
+.hero{padding:0;overflow:hidden}.hero img{display:block;width:100%;height:auto;aspect-ratio:1.95;object-fit:cover;object-position:50% 40%;border-bottom:4px solid var(--ink)}
+.pitch{padding:16px 20px 20px;text-align:center}.pitch p{max-width:46em;margin:0 auto 12px;font-size:20px}.pitch .big{font:700 clamp(25px,3.6vw,40px)/1.15 CaladeaW,Georgia,serif;margin-bottom:8px}
+.pitch .cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px auto 0}
+.btn{background:var(--olive);color:var(--light);border:3px solid var(--ink);padding:10px 22px;font:22px/1.2 AntonW,Impact,sans-serif;letter-spacing:.03em;text-transform:uppercase;text-decoration:none}.btn.red{background:var(--red)}.btn:hover{background:var(--light);color:var(--ink)}
+.live{display:grid;gap:18px;grid-template-columns:repeat(3,1fr)}.live .box{display:flex;flex-direction:column}.live .more{margin-top:auto;padding-top:10px}
+.crop{aspect-ratio:1/1.12;object-fit:cover;object-position:top}
+ul,ol{list-style:none;margin:0;padding:0}
+.what{display:grid;gap:14px 26px;grid-template-columns:repeat(3,1fr)}.what p{margin:0}
+.medals{display:grid;gap:10px;grid-template-columns:repeat(6,1fr);text-align:center}.medals li{display:grid;justify-items:center;align-content:start;line-height:1.25}.medals li>span:last-child{font-size:16px;color:var(--soft)}
+.md{width:84px;height:84px;background:url(assets/medals.webp) 0 0/672px 504px;margin-bottom:4px}
+.camps li{display:grid;grid-template-columns:74px 270px 1fr auto;gap:4px 16px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.camps li:last-child{border:0}.camps p{margin:0}.camps .num{background:var(--olive);color:var(--light);font:400 24px/1 AntonW,Impact,sans-serif;text-align:center;padding:12px 4px}.camps h3{text-transform:uppercase;font-size:24px;margin:0}.camps i+*,.camps div p{font-size:16px;color:var(--soft)}
+.camps i{margin-right:.4em}.camps div span{white-space:nowrap}
+.tag{border:3px solid;font:400 17px/1 AntonW,Impact,sans-serif;letter-spacing:.03em;padding:6px 9px;color:var(--ink);white-space:nowrap}.tag.now{background:#1f5a2c;color:#fff;border-color:#1f5a2c}.tag.next{color:var(--red)}
+li.on{background:rgba(31,90,44,.1)}
+.mid{text-align:center;margin:10px 0 0}
+.join3{display:grid;gap:14px 26px;grid-template-columns:repeat(3,1fr)}.join3 p{margin:0}.join3 a{color:var(--red);font-weight:700}
+.radio{max-width:620px;margin:16px auto 0}.radio th{text-align:left;padding:6px 4px;border-bottom:3px solid var(--ink)}.radio td{border-bottom:1px solid var(--line)}
+footer{line-height:1.7}small{opacity:.8}
+[id]{scroll-margin-top:10px}
+@media(max-width:900px){.live,.what,.join3{grid-template-columns:1fr}.medals{grid-template-columns:repeat(3,1fr)}.camps li{grid-template-columns:64px 1fr auto}.camps .line{grid-column:2/-1;grid-row:2}.crop{aspect-ratio:auto;object-fit:contain}}
+@media(max-width:480px){.medals{grid-template-columns:repeat(2,1fr)}.btn{flex:1 1 100%}.camps li{grid-template-columns:58px 1fr}.tag{grid-column:2;justify-self:start}.camps .line{grid-row:auto;grid-column:2}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="head"><picture><source media="(max-width:700px)" srcset="assets/head-phone.webp" width="1056" height="736"><img src="assets/head.webp" width="2145" height="456" alt="WWII: The Invasion of the Ace&rsquo;s, by Space Ace Gaming"></picture><h1>The Normandy Herald</h1></header>
-  <nav><a href="./" aria-current="page">Front Page</a><a href="stats.html">Pilot Records</a><a href="stats.html#view=aces">Ace Hunter</a><a class="join" href="https://discord.gg/WuKMFaGyFk">Join us on Discord</a></nav>
-  <div class="grid">
-    <div class="side"><section class="box"><h2>Latest Edition</h2><p class="when" id="when"></p>
-      <a id="latestlink" href="latest.jpg"><img class="pic" id="latest" alt="The latest edition of The Normandy Herald"></a></section>
-    <section class="box last"><h2>Earlier Editions</h2><div class="back" id="back"><p class="muted">None yet.</p></div><p class="more" id="morebox" hidden><button id="more">Show more editions</button></p></section></div>
-    <div class="side">
-      <section class="box"><h2>Honour Roll</h2><table id="board"><tr><td class="muted">Loading&hellip;</td></tr></table><p class="more"><a href="stats.html">All pilot records</a></p></section>
-      <section class="box"><h2>Hall of Fame</h2><table id="hall"><tr><td class="muted">Loading&hellip;</td></tr></table></section>
-      <section class="box" id="acebox" hidden><h2 class="red">Ace&rsquo;s over Normandy</h2><p class="when" id="acewhen"></p><a id="acelink"><img class="pic" id="ace" alt="The latest daily ace report"></a><p class="more"><a href="stats.html#view=aces">Who shot down which ace</a></p></section>
-      <section class="box"><h2>Newsreel</h2><div id="shorts"><p class="muted">The daily newsreel appears here.</p></div></section>
-    </div>
-  </div>
-  <footer>WWII: The Invasion of the Ace&rsquo;s on DCS World, Normandy 2.0. <a href="https://discord.gg/WuKMFaGyFk">Join us on Discord.</a><br>A Space Ace Gaming publication</footer>
+  <header class="head"><picture><source media="(max-width:700px)" srcset="assets/head-phone.webp" width="1056" height="736"><img src="assets/head.webp" width="2145" height="456" alt="WWII: The Invasion of the Ace&rsquo;s, by Space Ace Gaming"></picture><h1>Nine Campaigns. One War.</h1></header>
+  <nav aria-label="Main"><a href="./" aria-current="page">Home</a><a href="herald.html">The Herald</a><a href="stats.html">Pilot Records</a><a href="notes.html">Pilot Notes</a><a href="./#campaigns">Campaigns</a><a href="./#join">How to Join</a><a class="join" href="https://discord.gg/WuKMFaGyFk">Discord</a></nav>
+  <main>
+  <section class="box hero"><img src="assets/battle.webp" width="1600" height="900" alt="A Spitfire and a Bf 109 fight over the Normandy coast while landing craft come ashore">
+    <div class="pitch"><p class="big">Do you have what it takes to become an Ace?</p>
+    <p>A war that never stops, on DCS World. Allied and Axis pilots fight for airfields, the front moves with every win, and what you did yesterday is in this morning&rsquo;s newspaper.</p>
+    <p class="cta"><a class="btn red" href="https://discord.gg/WuKMFaGyFk">Join us on Discord</a><a class="btn" href="#join">How to join</a><a class="btn" href="notes.html">Read the Pilot Notes</a></p></div></section>
+  <section class="live" aria-label="The war right now">
+    <div class="box"><h2>In the News</h2><p class="when" id="when">&nbsp;</p><a href="herald.html" id="newslink"><img class="pic crop" id="latest" alt="The latest edition of The Normandy Herald"></a><p class="more"><a href="herald.html">Read The Normandy Herald</a></p></div>
+    <div class="box"><h2>Top Pilots</h2><p class="when" id="day">This war</p><table id="board"><tr><td class="muted">Loading&hellip;</td></tr></table><p class="more"><a href="stats.html">All pilot records</a></p></div>
+    <div class="box"><h2 class="red">The Ace Report</h2><p class="when" id="acewhen">&nbsp;</p><a href="herald.html" id="acelink"><img class="pic crop" id="ace" alt="The latest daily ace report"></a><p class="more"><a href="stats.html#view=aces">Who shot down which ace</a></p></div>
+  </section>
+  <section class="box"><h2>What You Can Do</h2><ul class="what">
+    <li><h3>Move the front</h3><p>Hit an airfield, land there and it is yours. Strongpoints, depots, convoys and trains all count.</p></li>
+    <li><h3>Hunt real aces</h3><p>Twenty real aces of 1944 fly in this war. One is up at a time, and he remembers who shot him down.</p></li>
+    <li><h3>Follow The Hunt</h3><p>Your own story in ten chapters. The general got away with the plans, and no two pilots get the same one.</p></li>
+    <li><h3>Build a career</h3><p>Nine ranks on each side. Points, rank and medals come with you from one war to the next.</p></li>
+    <li><h3>Fly with friends</h3><p>Join a task together, answer the orders from HQ, or escort the bombers to the enemy&rsquo;s headquarters.</p></li>
+    <li><h3>Come alone</h3><p>Call Mate, your wingman, or fly without him and earn the Lone Wolf medal.</p></li></ul></section>
+  <section class="box"><h2>Medals to Earn</h2><ul class="medals"><li><span class="md" style="background-position:-168px 0px"></span><b>Ace Hunter</b><span>Shoot down enemy aces</span></li><li><span class="md" style="background-position:0px -84px"></span><b>Fighter Pilot</b><span>Down enemy planes</span></li><li><span class="md" style="background-position:-84px -168px"></span><b>Stronghold</b><span>Break the strongholds</span></li><li><span class="md" style="background-position:-336px -168px"></span><b>Sitting Ducks</b><span>Sink boats</span></li><li><span class="md" style="background-position:-252px -336px"></span><b>Lone Wolf</b><span>Fly without a wingman</span></li><li><span class="md" style="background-position:-336px -336px"></span><b>The Long Hunt</b><span>Finish the story</span></li></ul><p class="more"><a href="stats.html#view=medals">All 44 medals and who has them</a></p></section>
+  <section class="box" id="campaigns"><h2>Nine Campaigns. One War.</h2><ol class="camps"><li data-part="1"><b class="num">I</b><div><h3>Overlord</h3><p><i>The Day After D-Day</i> <span>June 7, 1944</span></p></div><p class="line">Off the beaches and on to Paris.</p><span class="tag" hidden></span></li><li data-part="2"><b class="num">II</b><div><h3>Perch</h3><p><i>Fighters Based in France</i> <span>June 8-14, 1944</span></p></div><p class="line">Clear the Cotentin, then head for Caen.</p><span class="tag" hidden></span></li><li data-part="3"><b class="num">III</b><div><h3>Epsom</h3><p><i>The Hammer Falls at Caen</i> <span>June 26, 1944</span></p></div><p class="line">Cherbourg is in the vice. Caen is next.</p><span class="tag" hidden></span></li><li data-part="4"><b class="num">IV</b><div><h3>Cobra</h3><p><i>The Breakout</i> <span>July 9, 1944</span></p></div><p class="line">Break the line at Saint-L&ocirc; and the road is open.</p><span class="tag" hidden></span></li><li data-part="5"><b class="num">V</b><div><h3>Sea Lion</h3><p><i>The Battle for Britain</i></p></div><p class="line">The Axis is ashore in Kent. Stop them before London.</p><span class="tag" hidden></span></li><li data-part="6"><b class="num">VI</b><div><h3>Pointblank</h3><p><i>The War in the Air</i> <span>July 9, 1944</span></p></div><p class="line">Bombers move the front. Stop theirs, guard yours.</p><span class="tag" hidden></span></li><li data-part="7"><b class="num">VII</b><div><h3>Neptune</h3><p><i>The Crossing</i> <span>June 5, 1944</span></p></div><p class="line">Two invasions at once. Who lands first?</p><span class="tag" hidden></span></li><li data-part="8"><b class="num">VIII</b><div><h3>Anvil</h3><p><i>The Battle on Two Fronts</i> <span>August 15, 1944</span></p></div><p class="line">Attack on one front, defend the other.</p><span class="tag" hidden></span></li><li data-part="9"><b class="num">IX</b><div><h3>Fortitude</h3><p><i>The Long Way Round</i> <span>July 20, 1944</span></p></div><p class="line">East through Kent, west by Lessay.</p><span class="tag" hidden></span></li></ol><p class="muted mid">When a campaign is won, the next one starts. Those that are not flying yet can still change.</p></section>
+  <section class="box" id="join"><h2 class="red">How to Join</h2><div class="join3">
+    <div><h3>1. Get ready</h3><p>You need DCS World, the Normandy 2.0 map, the WWII Assets Pack and a WWII plane. For the radio, install SRS (SimpleRadio Standalone). It is free.</p></div>
+    <div><h3>2. Say hello</h3><p>Join our <a href="https://discord.gg/WuKMFaGyFk">Discord</a>. An admin gives you the server password and the SRS address.</p></div>
+    <div><h3>3. Fly</h3><p>In DCS, open Multiplayer and look for <b>WWII: The Invasion of the Ace&rsquo;s</b>. Pick a side, pick a plane, and read Start Here on your kneeboard.</p></div></div>
+    <table class="radio"><tr><th>Side</th><th>Radio</th><th>In the cockpit</th></tr><tr><td>Allies</td><td>124.000 AM</td><td>Button A</td></tr><tr><td>Axis</td><td>39.000 AM</td><td>Channel II</td></tr></table>
+    <p class="more"><a href="notes.html#p4">SRS step by step in the Pilot Notes</a></p></section>
+  </main>
+  <footer><a href="./">Home</a> &middot; <a href="herald.html">The Herald</a> &middot; <a href="stats.html">Pilot Records</a> &middot; <a href="notes.html">Pilot Notes</a> &middot; <a href="https://www.youtube.com/@SpaceAceGaming">YouTube</a> &middot; <a href="https://discord.gg/WuKMFaGyFk">Discord</a><br>WWII: The Invasion of the Ace&rsquo;s on DCS World, Normandy 2.0. A Space Ace Gaming production.<br><small>A fan campaign. Not made or endorsed by Eagle Dynamics.</small></footer>
 </div>
 <script>
   'use strict';
   const bust = '?t=' + Date.now(), $ = id => document.getElementById(id), get = f => fetch(f + bust).then(r => { if (!r.ok) throw Error(f); return r.json(); });
-  const pic = $('latest'); pic.onerror = () => { $('latestlink').outerHTML = '<p class="muted">The first edition is on its way.</p>'; }; pic.src = 'latest.jpg' + bust;
-  const empty = (t, words) => { t.innerHTML = '<tr><td class="muted"></td></tr>'; t.querySelector('td').textContent = words; };
-  function row(t, n, name, pilot, points, title) {
-    const tr = document.createElement('tr'); tr.innerHTML = '<td class="n"></td><td><a></a></td><td class="p"></td>';
-    const a = tr.querySelector('a'); tr.children[0].textContent = n; a.textContent = name; a.href = 'stats.html#' + new URLSearchParams({ view: 'pilot', pilot: pilot });
-    if (title) a.title = title; tr.children[2].textContent = points; t.appendChild(tr);
-  }
+  $('latest').onerror = () => { $('newslink').outerHTML = '<p class="muted">The next edition is on its way.</p>'; }; $('latest').src = 'latest.jpg' + bust;
+  const none = () => { $('board').innerHTML = '<tr><td class="muted">No scores yet. Be the first.</td></tr>'; };
   get('leaderboard.json').then(rows => {
-    const t = $('board'); if (!rows.length) return empty(t, 'No scores yet. Be the first.');
-    t.innerHTML = ''; rows.slice(0, 10).forEach((r, i) => row(t, i + 1, r.pilot, r.pilot, Number(r.points).toLocaleString('en-US')));
-  }).catch(() => empty($('board'), 'No scores yet. Be the first.'));
-  get('hall.json').then(rows => {
-    const t = $('hall'); if (!rows.length) return empty(t, 'No careers yet.');
-    t.innerHTML = ''; rows.slice(0, 10).forEach((r, i) => row(t, i + 1, r.rank + ' ' + r.pilot, r.pilot, Number(r.points).toLocaleString('en-US') + (r.medals.length ? ' · ' + r.medals.length + '★' : ''), r.medals.length ? 'Medals: ' + r.medals.join(', ') : 'No medals yet'));
-  }).catch(() => empty($('hall'), 'No careers yet.'));
-  get('editions.json').then(list => {
-    if (!list.length) return;
-    $('when').textContent = 'No. ' + list[0].issue + ' · ' + list[0].edition + ' · ' + list[0].date;
-    const box = $('back'); if (list.length > 1) box.innerHTML = '';
-    list.slice(1, 25).forEach(e => {
-      const a = document.createElement('a'); a.href = e.file; a.innerHTML = '<img loading="lazy" alt=""><b></b><br><span></span>';
-      a.querySelector('img').src = e.file; a.querySelector('b').textContent = 'No. ' + e.issue + ': ' + e.headline; a.querySelector('span').textContent = e.edition + ', ' + e.date; box.appendChild(a); a.hidden = box.children.length > 8;
-    });
-    $('morebox').hidden = box.children.length <= 8; $('more').onclick = () => { [...box.children].forEach(a => a.hidden = false); $('morebox').hidden = true; };
-  }).catch(() => {});
-  get('aces.json').then(d => {
-    const f = (d.reports || [])[0]; if (!f) return;
-    const day = new Date(f.slice(5, 15) + 'T12:00:00Z');
-    $('ace').src = f; $('acelink').href = f; $('acewhen').textContent = isNaN(day) ? '' : day.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }); $('acebox').hidden = false;
-  }).catch(() => {});
-  get('shorts.json').then(list => {
-    if (!list.length) return;
-    const v = document.createElement('video'); v.controls = true; v.playsInline = true; v.preload = 'metadata'; v.src = list[0].file + '#t=5'; $('shorts').replaceChildren(v);
-  }).catch(() => {});
+    const t = $('board'); if (!rows.length) return none(); t.innerHTML = '';
+    rows.slice(0, 5).forEach((r, i) => { const tr = document.createElement('tr'); tr.innerHTML = '<td class="n"></td><td><a></a></td><td class="p"></td>'; const a = tr.querySelector('a');
+      tr.children[0].textContent = i + 1; a.textContent = r.pilot; a.href = 'stats.html#' + new URLSearchParams({ view: 'pilot', pilot: r.pilot }); tr.children[2].textContent = Number(r.points).toLocaleString('en-US'); t.appendChild(tr); });
+  }).catch(none);
+  get('editions.json').then(l => { if (l.length) $('when').textContent = 'No. ' + l[0].issue + ': ' + l[0].headline.replace('Hq', 'HQ'); }).catch(() => {});
+  get('aces.json').then(d => { const f = (d.reports || [])[0]; if (!f) throw 0; const day = new Date(f.slice(5, 15) + 'T12:00:00Z'); $('ace').src = f; $('acelink').href = f;
+    if (!isNaN(day)) $('acewhen').textContent = day.toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' }); }).catch(() => { $('acelink').outerHTML = '<p class="muted">The first report comes at midday.</p>'; });
+  const mark = part => document.querySelectorAll('.camps li').forEach(li => { const n = +li.dataset.part, t = li.querySelector('.tag'); t.hidden = false; li.classList.toggle('on', n === part);
+    const next = part === 1 ? 7 : 0; t.className = 'tag' + (n === part ? ' now' : n === next ? ' next' : ''); t.textContent = n === part ? 'NOW FLYING' : n === next ? 'UP NEXT' : 'STANDING BY'; });
+  get('pilots.json').then(d => { mark(d.part || 1); if (d.war_started && d.today) { const n = Math.round((new Date(d.today) - new Date(d.war_started)) / 864e5) + 1; if (n > 0) $('day').textContent = 'Day ' + n + ' of the war'; } }).catch(() => mark(1));
 </script>
 </body>
 </html>
