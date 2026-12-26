@@ -77,6 +77,9 @@ footer{line-height:1.7}small{opacity:.8}
 [id]{scroll-margin-top:10px}
 @media(max-width:900px){.live,.what,.join3{grid-template-columns:1fr}.medals{grid-template-columns:repeat(3,1fr)}.camps li{grid-template-columns:64px 1fr auto}.camps .line{grid-column:2/-1;grid-row:2}.crop{aspect-ratio:auto;object-fit:contain}}
 @media(max-width:480px){.medals{grid-template-columns:repeat(2,1fr)}.btn{flex:1 1 100%}.camps li{grid-template-columns:58px 1fr}.tag{grid-column:2;justify-self:start}.camps .line{grid-row:auto;grid-column:2}}
+.social{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin:24px 0 0;color:var(--light);font:20px/1.2 AntonW,Impact,sans-serif;letter-spacing:.03em;text-transform:uppercase}.social span{margin-right:6px}
+.so{color:#fff;border:3px solid var(--ink);padding:10px 22px;text-decoration:none}.so[hidden]{display:none}.so.d{background:#4650c4}.so.y{background:#b3150f}.so.f{background:#1459b8}.so:hover{background:var(--light);color:var(--ink)}
+@media(max-width:480px){.social span{flex:1 1 100%;text-align:center;margin:0}.so{flex:1 1 auto;text-align:center;padding:10px}}
 </style>
 </head>
 <body>
@@ -109,7 +112,7 @@ footer{line-height:1.7}small{opacity:.8}
     <table class="radio"><tr><th>Side</th><th>Radio</th><th>In the cockpit</th></tr><tr><td>Allies</td><td>124.000 AM</td><td>Button A</td></tr><tr><td>Axis</td><td>39.000 AM</td><td>Channel II</td></tr></table>
     <p class="more"><a href="notes.html#p4">SRS step by step in the Pilot Notes</a></p></section>
   </main>
-  <footer><a href="./">Home</a> &middot; <a href="herald.html">The Herald</a> &middot; <a href="stats.html">Pilot Records</a> &middot; <a href="notes.html">Pilot Notes</a> &middot; <a href="https://www.youtube.com/@SpaceAceGaming">YouTube</a> &middot; <a href="https://discord.gg/WuKMFaGyFk">Discord</a><br>WWII: The Invasion of the Ace&rsquo;s on DCS World, Normandy 2.0. A Space Ace Gaming production.<br><small>A fan campaign. Not made or endorsed by Eagle Dynamics.</small></footer>
+  <div class="social"><span>Follow the war</span><a class="so d" href="https://discord.gg/WuKMFaGyFk">Discord</a><a class="so y" href="https://www.youtube.com/@SpaceAceGaming">YouTube</a><a class="so f" href="https://www.facebook.com/1593485253837225">Facebook</a></div><footer><a href="./">Home</a> &middot; <a href="herald.html">The Herald</a> &middot; <a href="stats.html">Pilot Records</a> &middot; <a href="notes.html">Pilot Notes</a> &middot; <a href="https://www.youtube.com/@SpaceAceGaming">YouTube</a> &middot; <a href="https://discord.gg/WuKMFaGyFk">Discord</a><br>WWII: The Invasion of the Ace&rsquo;s on DCS World, Normandy 2.0. A Space Ace Gaming production.<br><small>A fan campaign. Not made or endorsed by Eagle Dynamics.</small></footer>
 </div>
 <script>
   'use strict';
