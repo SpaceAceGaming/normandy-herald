@@ -103,7 +103,7 @@ footer{margin-top:20px;font-size:16px;text-align:center;color:var(--light)}
   <nav class="top" aria-label="Main"><a href="./">Home</a><a href="herald.html">The Herald</a><a href="stats.html" aria-current="page">Pilot Records</a><a href="notes.html">Pilot Notes</a><a href="./#campaigns">Campaigns</a><a href="./#join">How to Join</a><a class="join" href="https://discord.gg/WuKMFaGyFk">Discord</a></nav>
   <div class="sheet">
   <nav class="tabs" role="tablist" id="tabs">
-    <button role="tab" data-t="standings">Standings</button><button role="tab" data-t="pilot">Pilot</button><button role="tab" data-t="compare">Compare</button><button role="tab" data-t="medals">Medals</button><button role="tab" data-t="aces">Ace Hunter</button>
+    <button role="tab" data-t="standings">Standings</button><button role="tab" data-t="pilot">Pilot</button><button role="tab" data-t="compare">Compare</button><button role="tab" data-t="medals">Medals</button><button role="tab" data-t="aces">Ace Hunter</button><button role="tab" data-t="squadrons">Squadrons</button>
   </nav>
   <div class="body">
   <div class="filters" id="filters">
@@ -260,7 +260,7 @@ function aces(){
   rows.map(x=>`<tr><td class="l"><b>${esc(x.r.title)}</b><div class="sub">${esc(SIDE[x.r.side])} · ${esc(x.r.plane)}<br>${esc(x.r.unit)}</div></td><td>${x.n}</td><td class="l" style="white-space:normal">${x.by.map(b=>`<button class="name" data-open="${esc(b[0])}">${esc(b[0])}</button> × ${b[1]}`).join('<br>')||'<span class="sub">Nobody yet</span>'}</td></tr>`).join('')+'</tbody></table></div>';
 }
 // ---- medals: the rules and everybody's counts come from the Herald (medals.py) ----
-const ORDER=['ace_blue','ace_red','fighter','ground','field','strong','duck','supply','hvt','pigeon','team','wolf'].flatMap(f=>[1,2,3].map(l=>f+l)).concat(['hunt','trout','full','aces','war','topgun','victory','tour'].map(k=>k+'0'));
+const ORDER=['ace_blue','ace_red','fighter','ground','field','strong','duck','supply','hvt','pigeon','team','wolf'].flatMap(f=>[1,2,3].map(l=>f+l)).concat(['hunt','trout','full','aces','war','topgun','victory','tour','barrier'].map(k=>k+'0'));
 const LEVEL=['','Bronze','Silver','Gold'];
 const pic=(id,lv,z)=>{const i=ORDER.indexOf(id+lv);return`<span class="md" style="--z:${z}px;background-position:${-(i%8)*z}px ${-Math.floor(i/8)*z}px"></span>`};
 const KINDS=()=>D.medals.families.flatMap(f=>f.id==='ace'?[{...f,id:'ace_blue',name:'Ace Hunter (Allies)'},{...f,id:'ace_red',name:'Ace Hunter (Axis)'}]:[f]).concat(D.medals.special.map(m=>({...m,once:true})));
@@ -301,25 +301,43 @@ function pilotMedals(p){
   return'<div class="mcards">'+ks.map(k=>{const m=p.medals.find(m=>m.id===k.id),n=c[k.id],x=k.once?null:nextUp(k,n);
     return`<div class="mcard"${m?'':' style="opacity:.72"'}>${m?pic(m.id,m.level,64):`<span style="filter:grayscale(1);opacity:.45;display:flex">${pic(k.id,1,64)}</span>`}<div><strong>${esc(k.name)}</strong><span class="sub">${m?esc(k.once?(m.times>1?'x'+m.times:'Earned'):levelName(m)):'Not yet'}</span>${x?`<div class="track"><i style="width:${n/x[0]*100}%"></i></div><span class="sub">${num(n)} of ${num(x[0])} for ${x[1].toLowerCase()}</span>`:''}</div></div>`}).join('')+'</div>';
 }
+// ---- squadrons and The Vendetta: from the mission's own file, by way of the Herald (squadrons.py) ----
+function squadView(){
+  const Q=D.squadrons||{},qs=Q.squadrons||{},ks=Object.keys(qs).sort((a,b)=>(qs[b].league||0)-(qs[a].league||0)||(qs[b].war||0)-(qs[a].war||0)),C=[['air','Air'],['ground','Ground'],['airfields','Airfields'],['story','Story']];
+  if(!ks.length){main.innerHTML='<p class="note">The squadrons appear here once the server has flown with them. Until then everybody flies with the Flying Strays.</p>';return}
+  let h='<h2>Squadrons this week</h2><div class="scroll"><table><thead><tr><th class="plain">#</th><th class="plain l">Squadron</th>'+C.map(c=>`<th class="plain">${c[1]}</th>`).join('')+'<th class="plain">This week</th><th class="plain">All weeks</th><th class="plain">Flags taken</th></tr></thead><tbody>'+
+   ks.map((k,i)=>{const s=qs[k],c=s.cats||{};return`<tr><td>${i+1}</td><td class="l"><b>${esc(s.name)}</b><div class="sub">${esc(SIDE[s.side])} · home field today: ${esc(s.home||'not drawn yet')}</div></td>${C.map(x=>{const v=c[x[0]]||{};return`<td>${num(v.league||0)}<div class="sub">${num(v.points||0)}${x[0]==='story'?' won':' pts'}</div></td>`}).join('')}<td><b>${num(s.league||0)}</b></td><td>${num(s.total||0)}</td><td>${num(s.flags||0)}</td></tr>`}).join('')+'</tbody></table></div><p class="note">First place in each gets 5 league points, second place 3. Only the best three pilots of a squadron count, so a big one does not win on numbers alone. Taking the enemy\u2019s flag is worth 10 more. A new week starts on Monday.</p>';
+  h+='<div class="grid two">'+ks.map(k=>{const s=qs[k],ps=Object.entries(s.pilots||{}).sort((a,b)=>b[1].week-a[1].week||b[1].war-a[1].war||a[0].localeCompare(b[0]));
+   return`<section style="min-width:0"><h3>${esc(s.name)}</h3>`+(ps.length?'<div class="scroll"><table><thead><tr><th class="plain">#</th><th class="plain l">Pilot</th><th class="plain">Week</th><th class="plain">War</th><th class="plain">Air kills</th></tr></thead><tbody>'+ps.map(([n,v],i)=>`<tr><td>${i+1}</td><td class="l">${byName(n)?`<button class="name" data-open="${esc(n)}">${esc(n)}</button>`:esc(n)}</td><td>${num(v.week)}</td><td>${num(v.war)}</td><td>${num(v.kills)}</td></tr>`).join('')+'</tbody></table></div>':'<p class="note">Nobody yet. Ask for a place on Discord.</p>')+'</section>'}).join('')+'</div>';
+  const V=Q.vendetta||{},on=['blue','red'].filter(s=>V[s]&&V[s].ends),day=t=>new Date(t*1000).toLocaleDateString([], {weekday:'long',month:'short',day:'numeric'}),list=x=>Array.isArray(x)?x:[];
+  h+='<h2>The Vendetta</h2><p class="note">A story for each side, about the squadron on the other one. Every pilot flies it at his own pace, alone or with friends. How a squadron flies decides which chapters the enemy gets. Every chapter counts for your squadron, and two pilots who go all the way take the flag.</p>'+
+   (on.length?'<div class="grid two">'+on.map(s=>{const v=V[s],m=v.mix||{},n=(qs[v.squadron]||{}).name||v.squadron,ps=Object.entries(Array.isArray(v.pilots)?{}:v.pilots||{}).sort((a,b)=>(b[1].done?1:0)-(a[1].done?1:0)||b[1].won-a[1].won||a[0].localeCompare(b[0]));
+    return`<section style="min-width:0"><h3>${esc(v.title)}</h3><div class="sub">The ${esc(SIDE[s])} story, about ${esc(n)} · until ${day(v.ends)}${v.flag?' · <b>the flag is taken</b>':''}</div>`+
+     (ps.length?'<div class="scroll" style="margin-top:10px"><table><thead><tr><th class="plain l">Pilot</th><th class="plain l">Where he is</th><th class="plain">Won</th></tr></thead><tbody>'+ps.map(([n,p])=>`<tr><td class="l">${byName(n)?`<button class="name" data-open="${esc(n)}">${esc(n)}</button>`:esc(n)}</td><td class="l" style="min-width:130px">${p.done?'<b>Finished</b>':`Chapter ${p.ch} of ${v.of}`}<div class="track" style="height:8px;margin-top:4px"><i style="width:${p.done?100:(p.ch-1)/v.of*100}%"></i></div>${p.escaped?`<div class="sub" style="white-space:normal">Got away: ${esc(p.escaped)}</div>`:''}</td><td>${num(p.won)}</td></tr>`).join('')+'</tbody></table></div>':'<p class="note">Nobody has started yet. Be the first.</p>')+
+     list(v.running).map(r=>`<p><b>In the air now: chapter ${r.ch}, ${esc(r.name)}.</b> ${esc(r.text)} <span class="sub">${r.left} of ${r.all} to go.</span></p>`).join('')+
+     '<h3>Written by how they fly</h3>'+bars({field:m.field||0,air:m.air||0,other:m.other||0},k=>({field:'Airfields %',air:'In the air %',other:'The rest %'})[k])+'</section>'}).join('')+'</div>':'<p class="note">Quiet for now. The next story starts soon.</p>');
+  main.innerHTML=h;
+}
 function options(el,list,v,blank){el.innerHTML=(blank!=null?`<option value="">${blank}</option>`:'')+list.map(o=>`<option value="${esc(o[0])}"${o[0]===v?' selected':''}>${esc(o[1])}</option>`).join('')}
 function draw(){
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===S.tab));
   document.querySelectorAll('[data-for]').forEach(e=>e.hidden=!e.dataset.for.split(' ').includes(S.tab));
   if(S.period==='career'||!FULL)$('targetBox').hidden=true;
   if(S.period==='career'||!FULL||$('plane').options.length<2)$('planeBox').hidden=true;
-  $('period').parentNode.hidden=S.tab==='aces'||S.tab==='medals';
+  $('period').parentNode.hidden=S.tab==='aces'||S.tab==='medals'||S.tab==='squadrons';
+  $('filters').hidden=S.tab==='squadrons';
   if(D.medals)options($('medal'),KINDS().map(k=>[k.id,k.name]),S.medal,'All medals');$('level').value=S.level;[...$('level').options].forEach(o=>o.hidden=!!S.medal&&o.value!==''&&(o.value==='0')!==!!kind(S.medal).once);
   const names=D.pilots.map(p=>[p.pilot,p.pilot]).sort((a,b)=>a[1].localeCompare(b[1]));
   options($('period'),PERIODS(),S.period);options($('who'),names,S.who);[0,1,2].forEach(i=>options($('p'+i),names,S.cmp[i],i===2?'None':'Choose'));
   $('goCompare').disabled=S.ticked.length<2;$('goCompare').textContent=S.ticked.length>=2?`Compare ${S.ticked.length} pilots`:'Tick 2 or 3 to compare';
-  ({standings,pilot:pilotView,compare,medals,aces})[S.tab]();
+  ({standings,pilot:pilotView,compare,medals,aces,squadrons:squadView})[S.tab]();
   const q=new URLSearchParams({view:S.tab,period:S.period});if(S.plane)q.set('aircraft',S.plane);if(S.tab==='pilot')q.set('pilot',S.who);if(S.tab==='medals'){q.delete('period');if(S.medal)q.set('medal',S.medal);if(S.level!=='')q.set('level',S.level)}if(S.tab==='compare')S.cmp.filter(Boolean).forEach(n=>q.append('with',n));
   try{history.replaceState(null,'','#'+q)}catch(e){}
 }
 function start(){
   const q=new URLSearchParams(location.hash.slice(1)),v=q.get('view'),best=[...D.pilots].sort((a,b)=>b.score-a.score).map(p=>p.pilot);
   S.period=PERIODS().some(p=>p[0]===q.get('period'))?q.get('period'):PERIODS()[0][0];
-  if(['standings','pilot','compare','aces','medals'].includes(v))S.tab=v;
+  if(['standings','pilot','compare','aces','medals','squadrons'].includes(v))S.tab=v;
   if(D.medals&&KINDS().some(k=>k.id===q.get('medal')))S.medal=q.get('medal');if(['0','1','2','3'].includes(q.get('level')))S.level=q.get('level');
   S.who=byName(q.get('pilot'))?q.get('pilot'):best[0]||'';
   const w=q.getAll('with').filter(byName).slice(0,3);S.cmp=(w.length>1?w:best.slice(0,2)).concat(['','','']).slice(0,3);
