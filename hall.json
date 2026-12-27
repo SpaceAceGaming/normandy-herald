@@ -2,10 +2,10 @@
  {
   "pilot": "Space the Ace",
   "side": "red",
-  "rank": "Oberleutnant",
-  "short": "Oblt.",
-  "points": 1499,
-  "air": 8,
+  "rank": "Hauptmann",
+  "short": "Hptm.",
+  "points": 1509,
+  "air": 9,
   "ground": 113,
   "sorties": 13,
   "home": 3,
@@ -49,16 +49,17 @@
   "side": "red",
   "rank": "Leutnant",
   "short": "Lt.",
-  "points": 452,
-  "air": 7,
-  "ground": 37,
-  "sorties": 3,
+  "points": 507,
+  "air": 8,
+  "ground": 43,
+  "sorties": 4,
   "home": 3,
   "best_streak": 3,
   "wars": 1,
   "wars_won": 0,
   "medals": [
-   "Bronze Fighter Pilot"
+   "Bronze Fighter Pilot",
+   "Bronze Airfield Assault"
   ]
  },
  {
