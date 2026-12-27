@@ -62,7 +62,7 @@ h3{font:700 19px var(--ui);margin:18px 0 8px}
 .track i{display:block;height:100%;background:var(--red)}
 ul.medals{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
 ul.medals li{border:1px solid var(--soft);background:var(--card);padding:6px 10px}
-.md{display:inline-block;width:var(--z,44px);height:var(--z,44px);background:url(assets/medals.webp) 0 0/calc(var(--z,44px)*8) calc(var(--z,44px)*6);vertical-align:middle;flex:none}
+.md{display:inline-block;width:var(--z,44px);height:var(--z,44px);background:url(assets/medals.webp) 0 0/calc(var(--z,44px)*8) calc(var(--z,44px)*7);vertical-align:middle;flex:none}
 .mrow{display:flex;flex-wrap:wrap;gap:2px 4px;margin-top:4px;white-space:normal;max-width:520px}
 .mw{position:relative;display:inline-block}
 .mw b{position:absolute;right:-3px;bottom:-2px;background:var(--ink);color:var(--light);font:700 12px/1.3 var(--ui);padding:0 4px;border-radius:8px}
@@ -260,7 +260,7 @@ function aces(){
   rows.map(x=>`<tr><td class="l"><b>${esc(x.r.title)}</b><div class="sub">${esc(SIDE[x.r.side])} · ${esc(x.r.plane)}<br>${esc(x.r.unit)}</div></td><td>${x.n}</td><td class="l" style="white-space:normal">${x.by.map(b=>`<button class="name" data-open="${esc(b[0])}">${esc(b[0])}</button> × ${b[1]}`).join('<br>')||'<span class="sub">Nobody yet</span>'}</td></tr>`).join('')+'</tbody></table></div>';
 }
 // ---- medals: the rules and everybody's counts come from the Herald (medals.py) ----
-const ORDER=['ace_blue','ace_red','fighter','ground','field','strong','duck','supply','hvt','pigeon','team','wolf'].flatMap(f=>[1,2,3].map(l=>f+l)).concat(['hunt','trout','full','aces','war','topgun','victory','tour','barrier'].map(k=>k+'0'));
+const ORDER=['ace_blue','ace_red','fighter','ground','field','strong','duck','supply','hvt','pigeon','team','wolf'].flatMap(f=>[1,2,3].map(l=>f+l)).concat(['hunt','trout','full','aces','war','topgun','victory','tour','barrier'].map(k=>k+'0')).concat(['week1','week2','week3','vendetta0','flag0']);
 const LEVEL=['','Bronze','Silver','Gold'];
 const pic=(id,lv,z)=>{const i=ORDER.indexOf(id+lv);return`<span class="md" style="--z:${z}px;background-position:${-(i%8)*z}px ${-Math.floor(i/8)*z}px"></span>`};
 const KINDS=()=>D.medals.families.flatMap(f=>f.id==='ace'?[{...f,id:'ace_blue',name:'Ace Hunter (Allies)'},{...f,id:'ace_red',name:'Ace Hunter (Axis)'}]:[f]).concat(D.medals.special.map(m=>({...m,once:true})));
