@@ -47,17 +47,19 @@
  {
   "pilot": "ChicagoChad_VR",
   "side": "red",
-  "rank": "Feldwebel",
-  "short": "Fw.",
-  "points": 245,
-  "air": 2,
-  "ground": 28,
-  "sorties": 2,
-  "home": 2,
-  "best_streak": 2,
+  "rank": "Leutnant",
+  "short": "Lt.",
+  "points": 339,
+  "air": 6,
+  "ground": 32,
+  "sorties": 3,
+  "home": 3,
+  "best_streak": 3,
   "wars": 1,
   "wars_won": 0,
-  "medals": []
+  "medals": [
+   "Bronze Fighter Pilot"
+  ]
  },
  {
   "pilot": "DunkzG",
