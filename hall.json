@@ -4,12 +4,12 @@
   "side": "red",
   "rank": "Hauptmann",
   "short": "Hptm.",
-  "points": 1774,
-  "air": 10,
-  "ground": 119,
-  "sorties": 17,
-  "home": 6,
-  "best_streak": 2,
+  "points": 1799,
+  "air": 11,
+  "ground": 120,
+  "sorties": 19,
+  "home": 8,
+  "best_streak": 4,
   "wars": 1,
   "wars_won": 0,
   "medals": [
@@ -49,12 +49,12 @@
   "side": "red",
   "rank": "Oberleutnant",
   "short": "Oblt.",
-  "points": 1269,
-  "air": 16,
-  "ground": 102,
-  "sorties": 10,
-  "home": 6,
-  "best_streak": 6,
+  "points": 1362,
+  "air": 17,
+  "ground": 110,
+  "sorties": 11,
+  "home": 7,
+  "best_streak": 7,
   "wars": 1,
   "wars_won": 0,
   "medals": [
@@ -63,7 +63,8 @@
    "Bronze Ground Attack",
    "Bronze Airfield Assault",
    "Bronze High Value",
-   "Bronze Homing Pigeon"
+   "Bronze Homing Pigeon",
+   "Bronze Lone Wolf"
   ]
  },
  {
