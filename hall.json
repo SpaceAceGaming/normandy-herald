@@ -22,6 +22,29 @@
   ]
  },
  {
+  "pilot": "GPatricks",
+  "side": "blue",
+  "rank": "Flight Lieutenant",
+  "short": "Flt Lt",
+  "points": 1783,
+  "air": 8,
+  "ground": 151,
+  "sorties": 16,
+  "home": 8,
+  "best_streak": 2,
+  "wars": 1,
+  "wars_won": 0,
+  "medals": [
+   "Bronze Ace Hunter",
+   "Bronze Fighter Pilot",
+   "Bronze Ground Attack",
+   "Bronze Airfield Assault",
+   "Bronze Stronghold",
+   "Bronze High Value",
+   "Golden Trout"
+  ]
+ },
+ {
   "pilot": "ChicagoChad_VR",
   "side": "red",
   "rank": "Hauptmann",
@@ -42,29 +65,6 @@
    "Bronze High Value",
    "Bronze Homing Pigeon",
    "Bronze Lone Wolf"
-  ]
- },
- {
-  "pilot": "GPatricks",
-  "side": "blue",
-  "rank": "Flight Lieutenant",
-  "short": "Flt Lt",
-  "points": 1740,
-  "air": 8,
-  "ground": 145,
-  "sorties": 16,
-  "home": 8,
-  "best_streak": 2,
-  "wars": 1,
-  "wars_won": 0,
-  "medals": [
-   "Bronze Ace Hunter",
-   "Bronze Fighter Pilot",
-   "Bronze Ground Attack",
-   "Bronze Airfield Assault",
-   "Bronze Stronghold",
-   "Bronze High Value",
-   "Golden Trout"
   ]
  },
  {
