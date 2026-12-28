@@ -4,9 +4,9 @@
   "side": "red",
   "rank": "Hauptmann",
   "short": "Hptm.",
-  "points": 2393,
+  "points": 2399,
   "air": 18,
-  "ground": 148,
+  "ground": 150,
   "sorties": 27,
   "home": 14,
   "best_streak": 5,
@@ -21,6 +21,30 @@
    "Bronze High Value",
    "Bronze Homing Pigeon",
    "Golden Trout"
+  ]
+ },
+ {
+  "pilot": "ChicagoChad_VR",
+  "side": "red",
+  "rank": "Hauptmann",
+  "short": "Hptm.",
+  "points": 2181,
+  "air": 24,
+  "ground": 203,
+  "sorties": 21,
+  "home": 13,
+  "best_streak": 7,
+  "wars": 1,
+  "wars_won": 0,
+  "medals": [
+   "Bronze Ace Hunter",
+   "Bronze Fighter Pilot",
+   "Bronze Ground Attack",
+   "Bronze Airfield Assault",
+   "Bronze Supply Raider",
+   "Bronze High Value",
+   "Bronze Homing Pigeon",
+   "Bronze Lone Wolf"
   ]
  },
  {
@@ -44,30 +68,6 @@
    "Bronze Stronghold",
    "Bronze High Value",
    "Golden Trout"
-  ]
- },
- {
-  "pilot": "ChicagoChad_VR",
-  "side": "red",
-  "rank": "Hauptmann",
-  "short": "Hptm.",
-  "points": 2161,
-  "air": 24,
-  "ground": 199,
-  "sorties": 20,
-  "home": 13,
-  "best_streak": 7,
-  "wars": 1,
-  "wars_won": 0,
-  "medals": [
-   "Bronze Ace Hunter",
-   "Bronze Fighter Pilot",
-   "Bronze Ground Attack",
-   "Bronze Airfield Assault",
-   "Bronze Supply Raider",
-   "Bronze High Value",
-   "Bronze Homing Pigeon",
-   "Bronze Lone Wolf"
   ]
  },
  {
