@@ -1,12 +1,12 @@
 [
  {
   "pilot": "Space the Ace",
-  "side": "red",
-  "rank": "Hauptmann",
-  "short": "Hptm.",
-  "points": 2307,
+  "side": "blue",
+  "rank": "Flight Lieutenant",
+  "short": "Flt Lt",
+  "points": 2315,
   "air": 15,
-  "ground": 145,
+  "ground": 147,
   "sorties": 24,
   "home": 11,
   "best_streak": 4,
@@ -18,6 +18,29 @@
    "Bronze Airfield Assault",
    "Bronze Stronghold",
    "Bronze Supply Raider",
+   "Bronze High Value",
+   "Golden Trout"
+  ]
+ },
+ {
+  "pilot": "GPatricks",
+  "side": "blue",
+  "rank": "Flight Lieutenant",
+  "short": "Flt Lt",
+  "points": 2105,
+  "air": 9,
+  "ground": 178,
+  "sorties": 18,
+  "home": 10,
+  "best_streak": 3,
+  "wars": 1,
+  "wars_won": 0,
+  "medals": [
+   "Bronze Ace Hunter",
+   "Bronze Fighter Pilot",
+   "Bronze Ground Attack",
+   "Bronze Airfield Assault",
+   "Bronze Stronghold",
    "Bronze High Value",
    "Golden Trout"
   ]
@@ -44,29 +67,6 @@
    "Bronze High Value",
    "Bronze Homing Pigeon",
    "Bronze Lone Wolf"
-  ]
- },
- {
-  "pilot": "GPatricks",
-  "side": "blue",
-  "rank": "Flight Lieutenant",
-  "short": "Flt Lt",
-  "points": 2045,
-  "air": 8,
-  "ground": 176,
-  "sorties": 18,
-  "home": 10,
-  "best_streak": 3,
-  "wars": 1,
-  "wars_won": 0,
-  "medals": [
-   "Bronze Ace Hunter",
-   "Bronze Fighter Pilot",
-   "Bronze Ground Attack",
-   "Bronze Airfield Assault",
-   "Bronze Stronghold",
-   "Bronze High Value",
-   "Golden Trout"
   ]
  },
  {
