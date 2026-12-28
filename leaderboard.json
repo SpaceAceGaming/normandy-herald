@@ -5,7 +5,7 @@
  },
  {
   "pilot": "ChicagoChad_VR",
-  "points": 2481
+  "points": 2534
  },
  {
   "pilot": "GPatricks",
@@ -18,5 +18,9 @@
  {
   "pilot": "FeuerFliegen",
   "points": 45
+ },
+ {
+  "pilot": "Rookie",
+  "points": 5
  }
 ]
