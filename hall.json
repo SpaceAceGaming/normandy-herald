@@ -1,12 +1,36 @@
 [
  {
+  "pilot": "ChicagoChad_VR",
+  "side": "red",
+  "rank": "Major",
+  "short": "Maj.",
+  "points": 3029,
+  "air": 29,
+  "ground": 273,
+  "sorties": 29,
+  "home": 18,
+  "best_streak": 7,
+  "wars": 1,
+  "wars_won": 0,
+  "medals": [
+   "Bronze Ace Hunter",
+   "Silver Fighter Pilot",
+   "Bronze Ground Attack",
+   "Bronze Airfield Assault",
+   "Bronze Supply Raider",
+   "Bronze High Value",
+   "Bronze Homing Pigeon",
+   "Bronze Lone Wolf"
+  ]
+ },
+ {
   "pilot": "Space the Ace",
-  "side": "blue",
-  "rank": "Flight Lieutenant",
-  "short": "Flt Lt",
-  "points": 2994,
+  "side": "red",
+  "rank": "Hauptmann",
+  "short": "Hptm.",
+  "points": 2997,
   "air": 20,
-  "ground": 182,
+  "ground": 183,
   "sorties": 35,
   "home": 17,
   "best_streak": 5,
@@ -22,30 +46,6 @@
    "Bronze Homing Pigeon",
    "Bronze Team Player",
    "Golden Trout"
-  ]
- },
- {
-  "pilot": "ChicagoChad_VR",
-  "side": "red",
-  "rank": "Hauptmann",
-  "short": "Hptm.",
-  "points": 2977,
-  "air": 29,
-  "ground": 272,
-  "sorties": 28,
-  "home": 17,
-  "best_streak": 7,
-  "wars": 1,
-  "wars_won": 0,
-  "medals": [
-   "Bronze Ace Hunter",
-   "Silver Fighter Pilot",
-   "Bronze Ground Attack",
-   "Bronze Airfield Assault",
-   "Bronze Supply Raider",
-   "Bronze High Value",
-   "Bronze Homing Pigeon",
-   "Bronze Lone Wolf"
   ]
  },
  {
