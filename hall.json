@@ -1,12 +1,12 @@
 [
  {
   "pilot": "Space the Ace",
-  "side": "red",
-  "rank": "Hauptmann",
-  "short": "Hptm.",
-  "points": 2986,
+  "side": "blue",
+  "rank": "Flight Lieutenant",
+  "short": "Flt Lt",
+  "points": 2994,
   "air": 20,
-  "ground": 180,
+  "ground": 182,
   "sorties": 35,
   "home": 17,
   "best_streak": 5,
