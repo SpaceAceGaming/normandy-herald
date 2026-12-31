@@ -1,5 +1,30 @@
 [
  {
+  "pilot": "Space the Ace",
+  "side": "blue",
+  "rank": "Squadron Leader",
+  "short": "Sqn Ldr",
+  "points": 3126,
+  "air": 21,
+  "ground": 192,
+  "sorties": 40,
+  "home": 20,
+  "best_streak": 5,
+  "wars": 1,
+  "wars_won": 0,
+  "medals": [
+   "Bronze Fighter Pilot",
+   "Bronze Ground Attack",
+   "Bronze Airfield Assault",
+   "Bronze Stronghold",
+   "Bronze Supply Raider",
+   "Bronze High Value",
+   "Bronze Homing Pigeon",
+   "Bronze Team Player",
+   "Golden Trout"
+  ]
+ },
+ {
   "pilot": "ChicagoChad_VR",
   "side": "blue",
   "rank": "Squadron Leader",
@@ -21,31 +46,6 @@
    "Bronze High Value",
    "Bronze Homing Pigeon",
    "Bronze Lone Wolf"
-  ]
- },
- {
-  "pilot": "Space the Ace",
-  "side": "blue",
-  "rank": "Squadron Leader",
-  "short": "Sqn Ldr",
-  "points": 3106,
-  "air": 21,
-  "ground": 192,
-  "sorties": 40,
-  "home": 20,
-  "best_streak": 5,
-  "wars": 1,
-  "wars_won": 0,
-  "medals": [
-   "Bronze Fighter Pilot",
-   "Bronze Ground Attack",
-   "Bronze Airfield Assault",
-   "Bronze Stronghold",
-   "Bronze Supply Raider",
-   "Bronze High Value",
-   "Bronze Homing Pigeon",
-   "Bronze Team Player",
-   "Golden Trout"
   ]
  },
  {
