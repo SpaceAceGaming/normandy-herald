@@ -133,7 +133,7 @@ const SIDE={blue:'Allied',red:'Axis'}, COL=['var(--c1)','var(--c2)','var(--c3)']
 const TARGET={fighter:'Fighters',bomber:'Bombers',player:'Enemy pilots',ace:'High value targets and aces',aaa:'AA guns',vehicle:'Vehicles',ship:'Ships',static:'Structures',other:'Other'};
 // career points, Allied rank, Axis rank, wars fought, wars won (as in Pilot_Career.lua)
 const RANKS=[[0,'Sergeant','Unteroffizier',0,0],[100,'Flight Sergeant','Feldwebel',0,0],[300,'Pilot Officer','Leutnant',0,0],[700,'Flying Officer','Oberleutnant',0,0],[1500,'Flight Lieutenant','Hauptmann',0,0],[3000,'Squadron Leader','Major',1,0],[6000,'Wing Commander','Oberstleutnant',1,0],[10000,'Group Captain','Oberst',2,1],[16000,'Air Commodore','Generalmajor',3,1]];
-const M={points:'Points',air:'Air kills',ground:'Ground kills',hvt:'High value targets',captures:'Captures',tasks:'Tasks',orders:'HQ orders',losses:'Losses',ratio:'Air kills per loss',sites:'Depots and sites',sorties:'Sorties of 10+ min',home:'Flown home',best_streak:'Best home streak',wars:'Wars',wars_won:'Wars won',medals:'Medals',kind:'Kills'};
+const M={points:'Points',air:'Air kills',ground:'Ground kills',hvt:'High value targets',captures:'Captures',tasks:'Tasks',orders:'HQ orders',losses:'Losses',ratio:'Air kills per loss',sites:'Depots and sites',sorties:'Sorties of 10+ min',hours:'Flight hours',home:'Flown home',best_streak:'Best home streak',wars:'Wars',wars_won:'Wars won',medals:'Medals',kind:'Kills'};
 const PLANES={'P-51D-30-NA':'P-51D Mustang','P-51D':'P-51D Mustang','TF-51D':'TF-51D Mustang','P-47D-40':'P-47D Thunderbolt','P-47D-30':'P-47D Thunderbolt','P-47D-30bl1':'P-47D Thunderbolt',SpitfireLFMkIX:'Spitfire Mk. IX',SpitfireLFMkIXCW:'Spitfire Mk. IX',MosquitoFBMkVI:'Mosquito FB VI','F4U-1D':'F4U Corsair','F4U-1D_CW':'F4U Corsair','Bf-109K-4':'Bf 109 K-4','FW-190A8':'Fw 190 A-8','FW-190D9':'Fw 190 D-9'};
 const planeName=k=>PLANES[k]||k;
 let D=null,FULL=false,S={tab:'standings',period:'war',side:'',target:'',plane:'',find:'',sort:'points',dir:-1,ticked:[],who:'',cmp:['','',''],medal:'',level:'',msort:''};
@@ -178,7 +178,7 @@ function stats(p){
   if(S.target)o.kind=t[S.target]||0;
   return o;
 }
-const cols=()=>S.period==='career'?['points','air','ground'].concat(FULL?['hvt','captures','tasks']:[],['sorties','home','best_streak','medals','wars_won']):FULL?['points'].concat(S.target?['kind']:[],['air','ground','hvt','captures'].concat(S.plane?[]:['tasks'],['losses','ratio'])):['points'];
+const cols=()=>S.period==='career'?['points','air','ground'].concat(FULL?['hvt','captures','tasks']:[],['hours','sorties','home','best_streak','medals','wars_won']):FULL?['points'].concat(S.target?['kind']:[],['air','ground','hvt','captures'].concat(S.plane?[]:['tasks'],['losses','ratio'])):['points'];
 const label=k=>k==='kind'?TARGET[S.target]:M[k];
 const title=p=>(p.rank?p.rank+' · ':'')+(SIDE[p.side]||'Side not recorded');
 const periodName=()=>PERIODS().find(x=>x[0]===S.period)[1];
