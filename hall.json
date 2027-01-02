@@ -125,6 +125,22 @@
   "medals": []
  },
  {
+  "pilot": "Deadly Storm",
+  "side": "blue",
+  "rank": "Sergeant",
+  "short": "Sgt",
+  "points": 0,
+  "air": 0,
+  "ground": 0,
+  "sorties": 0,
+  "hours": 0.0,
+  "home": 0,
+  "best_streak": 0,
+  "wars": 0,
+  "wars_won": 0,
+  "medals": []
+ },
+ {
   "pilot": "Fieseler",
   "side": "blue",
   "rank": "Sergeant",
