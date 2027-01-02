@@ -59,7 +59,7 @@
   "air": 17,
   "ground": 217,
   "sorties": 31,
-  "hours": 2.5,
+  "hours": 2.6,
   "home": 19,
   "best_streak": 6,
   "wars": 1,
@@ -125,7 +125,7 @@
   "medals": []
  },
  {
-  "pilot": "Deadly Storm",
+  "pilot": "Fieseler",
   "side": "blue",
   "rank": "Sergeant",
   "short": "Sgt",
@@ -141,7 +141,7 @@
   "medals": []
  },
  {
-  "pilot": "Fieseler",
+  "pilot": "Deadly Storm",
   "side": "blue",
   "rank": "Sergeant",
   "short": "Sgt",
